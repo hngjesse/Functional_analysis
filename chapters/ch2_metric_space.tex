@@ -1,0 +1,353 @@
+\chapter{Introduction to Metric space}
+\section{Metric space and open ball}
+The concept of space can be highly abstract. However, to aid our understanding, we can think of abstract space analogously to a three-dimensional Euclidean space. This motivates us to define a space equipped with a distance function, known as a metric space, as follows.
+\begin{defin}[Metric]
+\label{Metric}
+    A metric space is a pair $(X,d)$, where $X$ is a set and $d$ is a function called a metric on $X$. The function $d:X \times X \xrightarrow{}\mathbb{R}^+$ must satisfy the following conditions for all $x,y,z\in X$.
+    \begin{enumerate}
+        \item $d(x,y) \le d(x,z) + d(z,y)$ \tab (Triangle Inequality)
+        \item $d(x,y) = d(y,x)$\tab (Symmetry)
+        \item $d(x,y) = 0 \iff x=y$ \tab (Identity of indiscernibles)
+    \end{enumerate}
+\end{defin}
+It can be easily verify that real number is indeed a type of metric space. This definition is just a generalized version of real number space with notion of distance. 
+\begin{prop}
+    $(\mathbb{R},|.|)$ is a metric space.
+\end{prop}
+\begin{proof}
+    The function $|.|$ maps to $\mathbb{R}^+$ by definition. The metric axioms hold as follows.
+    
+    \noindent(Triangle Inequality) Follows from the properties of absolute value.
+    
+    \noindent(Symmetry) Trivially holds since $|x-y|=|y-x|$.
+    
+    \noindent(Identity of Indiscernibles) Holds since $|x-y|=0$ if and only if $x=y$.
+\end{proof}
+
+Next, we define a concept called an open ball to facilitate the analysis of metric spaces. The notion of an open ball is fundamental, as it will be frequently used in many proofs of subsequent theorems.
+\begin{defin}[Open Ball]
+\label{Open_ball}
+    Let $(X,d)$ be a metric space, and let $a\in X$. Given a scalar $r>0$, the open ball centered at $a$ with radius $r$ is defined as
+    \begin{align}
+        B_r(a) = \{x \in X \mid d(x, a) < r\}.
+    \end{align}
+\end{defin}
+With this definition, we now establish an important property of open balls.
+\begin{prop}
+\label{Distinct_ball}
+    Let $(X,d)$ be a metric space, and let $x,y\in X$ with $x\neq y$. Then there exists $r>0$ such that $B_r(x)\cap B_r(y)=\emptyset$.
+\end{prop}
+\begin{proof}
+    Since $x\neq y$, it follows from the identity of indiscernibles (Definition \ref{Metric}) that $d(x,y)>0$. Let $r=d(x,y)/2$. We will prove that $B_r(x)\cap B_r(y)=\emptyset$ by contradiction.
+    
+    Suppose, for contradiction, that $B_r(x)\cap B_r(y) \neq \emptyset$. Then there exists some $z\in X$ such that $z\in B_r(x)\cap B_r(y)$. By Definition \ref{Open_ball}, we have
+    \begin{align}
+        d(x,z)<r \text{ and }d(y,z)<r.
+    \end{align}  
+    Adding these inequalities gives
+    \begin{align}
+        d(x,z)+d(y,z)<2r.
+    \end{align}  
+    By the triangle inequality (Definition \ref{Metric}), we also have
+    \begin{align}
+        d(x,y)\leq d(x,z)+d(y,z).
+    \end{align}
+    Combining these two results, we obtain
+    \begin{align}
+        d(x,y)<2r.
+    \end{align}  
+    However, by our choice of $r$, we have $2r=d(x,y)$, leading to the contradiction
+    \begin{align}
+        d(x,y)<d(x,y).
+    \end{align}
+    Thus, our assumption was false, and we conclude that $B_r(x)\cap B_r(y) = \emptyset$. This completes the proof.
+\end{proof}
+\section{Open set and Closed set}
+Intuitively, an open ball in a metric space can be thought of as a ball without a clear boundary. In the theory of metric spaces, it is important to determine whether a set has a boundary. To better understand this, we can categorize points in a metric space into three types as follows.
+\begin{enumerate}
+    \item Interior points, which lie inside the set but not on its edge.
+    \item Boundary points, which are on the edge of the set.
+    \item Exterior points, which are neither interior nor boundary points.
+\end{enumerate}
+With these concepts in mind, we introduce the following definitions.
+\begin{defin}[Interior point]
+\label{interior_point}
+    Let $A \subseteq X$ be a subset of a metric space $(X,d)$. A point $x\in A$ is called an interior point of $A$ if there exists $r>0$ such that $B_r(x)\subseteq A$. We further define the interior of $A$ as
+    \begin{align}
+        A^\circ = \{x \in X \mid x \text{ is an interior point of } A\}.
+    \end{align}
+\end{defin}
+
+\begin{defin}[Neighborhood]
+    A subset $A\subseteq X$ is called a neighborhood of $x\in X$ if $x$ is an interior point of $A$.
+\end{defin}
+
+
+\begin{defin}[Exterior point]
+\label{exterior_point}
+    A point $x\in X$ is called an exterior point of $A$ if there exists $r>0$ such that $B_r(x)\subseteq X\backslash A$. Moreover, we define the exterior of $A$ as
+    \begin{align}
+        A^e = \{x \in X \mid x \text{ is an exterior point of } A\}.
+    \end{align}
+\end{defin}
+
+
+\begin{defin}[Boundary point]
+\label{boundary_point}
+    A point $x\in X$ is called a boundary point of $A$ if for all $r>0$, there exist points $a,b\in B_r(x)$ such that $a\in A$ and $b\in X\backslash A$. Moreover, we define the boundary of $A$ as
+    \begin{align}
+        \partial A = \{x \in X \mid x \text{ is a boundary point of } A\}.
+    \end{align}
+\end{defin}
+The concepts of interior points, exterior points, and boundary points can be intuitively understood through Figure \ref{Metric_space_set_A}. With these ideas in place, we now extend the concept of an open ball to define the notions of closure and open sets.
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{figures/Metric_space_set_A.png}
+    \caption{Metric space $(X,d)$ and set $A$}
+    \label{Metric_space_set_A}
+\end{figure}
+
+\begin{defin}[Closure]
+\label{closure}
+    Let $A\subseteq X$. The closure of $A$ is defined as
+    \begin{align}
+        \Bar{A} = A^\circ \cup \partial A.
+    \end{align}
+\end{defin}
+
+\begin{defin}[Open]
+\label{Open_set}
+    A subset $A\subseteq X$ is called open in $X$ if and only if $A=A^\circ$.
+\end{defin}
+A set can never been considered as open by itself. This notion is relative to a containing set and a specific topology on it. There is another equivalent way to define an open set, as stated in the following proposition.
+\begin{prop}[Open equivalent]
+\label{union_ball}
+    A subset $A$ is open in $X$ if and only if $A$ can be expressed as a union of open balls.
+\end{prop}
+\begin{proof}
+    $(\Rightarrow)$ Suppose $A$ is an open set. Then, by Definition \ref{Open_set}, we have $A = A^\circ$, meaning every point $x\in A$ is an interior point of $A$. By the definition of interior points, there exists some $r>0$ such that $B_r(x)\subseteq A$. Thus, we obtain
+    \begin{align}
+        A = \bigcup_{x \in A} B_r(x).
+    \end{align}
+    Since each $B_r(x)$ is an open ball, this shows that $A$ is a union of open balls.
+    
+    \noindent $(\Leftarrow)$ Conversely, suppose
+    \begin{align}
+        A = \bigcup_{i} B_{r_i}(a_i).
+    \end{align}
+    for some collection of open balls $B_{r_i}(a_i)$. Let $x\in A$. Then there exists some index $i$ such that $x\in B_{r_i}(a_i)$. Since an open ball is open by definition, $x$ is an interior point of $B_{r_i}(a_i)$, meaning there exists $r>0$ such that $B_r(x)\subseteq B_{r_i}(a_i)$. Since $B_{r_i}(a_i)\subseteq A$, it follows that $B_r(x)\subseteq A$. Thus, $x$ is an interior point of $A$, which implies $A^\circ=A$. Hence, $A$ is open.
+\end{proof}
+We now define the concept of a closed set as follows.
+\begin{defin}[Closed]
+    A subset $F\subseteq X$ is called closed in $X$ if and only if its complement $X\backslash F$ is open in $X$.
+\end{defin}
+\begin{prop}[Closed equivalent]
+\label{closed_set_equivalences}
+    Let $F\subseteq X$. The following statements are equivalent.
+    \begin{enumerate}
+        \item $F$ is closed in $X$.
+        \item $\partial F\subseteq F$ (i.e., $F$ contains all of its boundary points).
+        \item $\bar{F}=F$ (i.e., $F$ is equal to its closure).
+    \end{enumerate}
+\end{prop}
+\begin{proof}
+    $(1\Rightarrow 2)$ Suppose $F$ is closed. Then its complement $X\backslash F$ is open, meaning for every $x\in X\backslash F$, there exists $r>0$ such that $B_r(x)\subseteq X\backslash F$. This implies that no point of $X\backslash F$ can be a boundary point of $F$, so all boundary points of $F$ must belong to $F$. Hence, $\partial F\subseteq F$.
+
+    \noindent $(2\Rightarrow 3)$ By definition, the closure of $F$ is given by $\bar{F}=F^\circ \cup \partial F$. Since $\partial F\subseteq F$, we obtain $\bar{F}\subseteq F$. But since $F^\circ \subseteq F$ by definition, it follows that $F\subseteq \bar{F}$, so $F=\bar{F}$.
+    
+    \noindent $(3\Rightarrow 1)$ Suppose $\bar{F}=F$. By definition, $\bar{F}=F^\circ \cup \partial F$, so we have
+    \begin{align}
+        F = F^\circ \cup \partial F.
+    \end{align}
+    Taking complements in $X$, we obtain
+    \begin{align}
+        X \backslash F = X \backslash (F^\circ \cup \partial F).
+    \end{align}
+    Since $F^\circ$ is open, its complement $X\backslash F^\circ$ is closed. Additionally, since $\partial F \subseteq F$, its complement contains an open neighborhood around each of its points, implying $X\subseteq F$ is open. Thus, $F$ is closed.
+\end{proof}
+We have now defined the fundamental concepts of open and closed sets in the theory of metric spaces. With these definitions established, we can begin proving some important results concerning the openness and closeness of sets. The following propositions may seem intuitive, but their formal proofs are necessary to ensure mathematical rigor.
+\begin{prop}
+    \label{largest_open_set}
+    Let $A\subseteq X$. For any open set $B$ in $X$, if $B\subseteq A$, then $B\subseteq A^\circ$.
+\end{prop}
+\begin{proof}
+    Since $B$ is an open set, by Definition \ref{Open_set}, we have
+    \begin{align}
+        B=B^\circ.
+    \end{align}
+    This means that every point of $B$ is an interior point of $B$, i.e., for every $x\in B$, there exists $r>0$ such that
+    \begin{align}
+        B_r(x)\subseteq B.
+    \end{align}
+    Since $B\subseteq A$, it follows that
+    \begin{align}
+        B_r(x)\subseteq A.
+    \end{align}
+    Thus, $x$ is an interior point of $A$, meaning that $x\in A^\circ$.
+    Since this holds for all $x\in B$, we conclude that
+    \begin{align}
+        B\subseteq A^\circ.
+    \end{align}
+    This completes the proof.
+\end{proof}
+
+\begin{prop}
+\label{smallest_closed_set}
+    Let $A\subseteq X$. For any closed set $B$ in $X$, if $A\subseteq B$, then $\bar{A}\subseteq B$.
+\end{prop}
+\begin{proof}
+    We want to show that if $A\subseteq B$ and $B$ is closed, then $\bar{A}\subseteq B$. By definition, the closure of $A$ is given by
+    \begin{align}
+        \bar{A}=A^\circ \cup \partial A.
+    \end{align}
+    Since $A\subseteq B$, it follows that the interior of $A$, denoted by $A^\circ$, is contained in $B$, i.e.,
+    \begin{align}
+        A^\circ \subseteq B.
+    \end{align}      
+    Thus, it remains to show that $\partial A\subseteq B$.
+    Let $x\in \partial A$. By definition of a boundary point, every open ball centered at $x$ contains points from both $A$ and $X\backslash A$. 
+
+    Now, since $B$ is closed, its complement $X\backslash B$ is open. If $x$ were in $X\backslash B$, then there would exist an open ball $B_r(x)$ entirely contained in $X\backslash B$, contradicting the fact that every open ball around $x$ must contain points from $A\subseteq B$.
+    
+    Thus, $x\notin X\backslash B$, meaning that $x\in B$. Since this holds for all $x\in \partial A$, we conclude that
+    \begin{align}
+        \partial A\subseteq B.
+    \end{align}
+    Since we have already shown that $A^\circ \subseteq B$, it follows that
+    \begin{align}
+        \bar{A}=A^\circ \cup \partial A \subseteq B.
+    \end{align}
+    This completes the proof.
+\end{proof}
+
+\begin{prop}
+    The following properties of closure hold for any subsets $A,B\subseteq X$.
+    \begin{enumerate}
+        \item If $A\subseteq B$, then $\bar{A}\subseteq \bar{B}$.
+        \item $\bar{\bar{A}}=\bar{A}$.
+        \item $\overline{A\cup B}=\bar{A}\cup \bar{B}$.
+    \end{enumerate}
+\end{prop}
+\begin{proof}
+    (1) Since $A\subseteq B$, we have $A \subseteq \bar{B}$. This implies $\bar{A} \subseteq \bar{B}$ by proposition \ref{smallest_closed_set}.
+    
+    \noindent (2) Since $\bar{A}$ is closed, we have $\bar{A} = \bar{\bar{A}}$ by proposition \ref{closed_set_equivalences}.
+    
+    \noindent (3) We first show that $\bar{A}\cup \bar{B}\subseteq \overline{A\cup B}$. Since
+    \begin{align}
+        A\subseteq A\cup B, \quad B\subseteq A\cup B,
+    \end{align}
+    taking closures on both sides, we get
+    \begin{align}
+        \bar{A}\subseteq \overline{A\cup B}, \quad \bar{B}\subseteq \overline{A\cup B}
+    \end{align}
+    Thus, $\bar{A}\cup \bar{B}\subseteq \overline{A\cup B}$.
+    
+    For reverse inclusion, since $A\cup B \subseteq \bar{A}\cup \bar{B}$, applying Proposition \ref{smallest_closed_set} again, we obtain
+    \begin{align}
+        \overline{A \cup B} \subseteq \bar{A} \cup \bar{B}.
+    \end{align}
+    Therefore, $\overline{A\cup B}=\bar{A}\cup \bar{B}$, completing the proof.
+\end{proof}
+Now, we will prove some important properties of closed and open set. Those properties is captured in the following two theorem.
+\begin{thm}
+\label{Open_u_n_theorem}
+    Let $A_i\subseteq X$ be open sets in $X$. Then
+    \begin{enumerate}
+        \item the union $\bigcup_iA_i$ is an open set in $X$.
+        \item the finite intersection $\bigcap_{i=1}^n A_i$ is an open set in $X$.
+    \end{enumerate}
+\end{thm}
+\begin{proof}
+    (1) Let $x\in \bigcup_iA_i$. Then, there exists some index $i$ such that $x\in A_i$, say $A_j$. Since $A_j$ is open, there exists $r>0$ such that $B_r(x)\subseteq A_j$. Since $A_j\subseteq \bigcup_iA_i$, it follows that $B_r(x)\subseteq \bigcup_iA_i$. Hence, $\bigcup_iA_i$ is open.
+    
+    \noindent (2) To prove that the finite intersection of open sets is open, we use induction. It suffices to show that the intersection of two open sets, $A\cap B$, is open.
+    
+    Suppose $x\in A \cap B$. Then $x\in A$ and $x\in B$. Since $A$ and $B$ are open, there exist radii $r_1,r_2>0$ such that $B_{r_1}(x)\subseteq A$ and $B_{r_2}(x)\subseteq B$. Setting $r = \text{min}(r_1,r_2)$, we obtain $B_r(x)\subseteq A \cap B$, which proves that $A \cap B$ is open. By induction, the result extends to finite intersections.
+\end{proof}
+
+    
+    
+
+
+\begin{thm}
+    Let $A_i\subseteq X$ be closed sets in $X$. Then
+    \begin{enumerate}
+        \item The intersection $\bigcap_i A_i$ is a closed set in $X$.
+        \item The finite union $\bigcup_{i=1}^n A_i$ is a closed set in $X$.
+    \end{enumerate}
+\end{thm}
+\begin{proof}
+    (1) We prove this using the definition of closed sets. A set is closed if its complement is open.
+    Consider $A_i$ as closed sets in $X$. Then, by definition, their complements $X\backslash A_i$ are open in $X$. Since the union of open sets is open (Theorem \ref{Open_u_n_theorem}), we conclude that
+    \begin{align}
+        X\backslash \bigcap_i A_i = \bigcup_i(X\backslash A_i)
+    \end{align}
+    is open in $X$. This implies that $\bigcap_i A_i$ is closed.
+    
+    \noindent (2) Again, using the definition of closed sets, we consider $A_1,A_2,...,A_n$ as closed sets in $X$. Their complements $X\backslash A_i$ are open in $X$. From Theorem \ref{Open_u_n_theorem}, we know that the finite intersection of open sets is open, so
+    \begin{align}
+        X\backslash \bigcup_{i=1}^n A_i = \bigcap_{i=1}^n(X\backslash A_i)
+    \end{align}
+    is open in $X$. Therefore, $\bigcup_{i=1}^n A_i$ is closed. This completes the proof.
+\end{proof}
+We have established fundamental properties of open and closed sets in a metric space. However, we have yet to consider how the openness of a set in a metric space $X$ behaves when viewed within a subspace $Y\subseteq X$. Specifically, does an open set in $X$ remain open in $Y$, and vice versa? The following theorem addresses this question, but we first prove a useful lemma.
+\begin{lem}
+\label{ball_ball_intersect}
+    Let $Y\subseteq X$ be a subspace of the metric space $X$. Then, for any $x\in Y$ and $r>0$, the open ball in $Y$ satisfies
+    \begin{align}
+        B^Y_r(x) = B^X_r(x) \cap Y. 
+    \end{align}
+\end{lem}
+\begin{proof}
+    By the definition of an open ball in a metric space, we have
+    \begin{align}
+        B^Y_r(x) &= \{ y \in Y \mid d(y,x) < r \}.
+    \end{align}
+    Since $Y\subseteq X$, the condition $d(y,x)<r$ is the same whether measured in $X$ or $Y$. Thus, we can rewrite this as
+    \begin{align}
+        B^Y_r(x) &= \{ y \in X \mid d(y,x) < r \text{ and } y \in Y \} \\
+        &= B^X_r(x) \cap Y.
+    \end{align}
+    This completes the proof.
+\end{proof}
+
+\begin{prop}
+\label{open_in_subspace}
+    Let $Y \subseteq X$ be a subspace of the metric space $X$, and let $A\subseteq Y$. Then, $A$ is open in $Y$ if and only if there exists an open set $U$ in $X$ such that
+    \begin{align}
+        A = U \cap Y.
+    \end{align}
+\end{prop}
+\begin{proof}
+    $(\Rightarrow)$ Suppose $A$ is open in $Y$. We can express $A$ as a union of open balls in $Y$ (by Proposition \ref{union_ball}), given by
+    \begin{align}
+        A = \bigcup_i B^Y_{r_i}(a_i).
+    \end{align}
+    Using Lemma \ref{ball_ball_intersect} again, we substitute each $B_{r_i}^Y(a_i)$ by $B_{r_i}^X(a_i)\cap Y$
+    \begin{align}
+        A =& \bigcup_i (B^X_{r_i}(a_i) \cap Y) \\
+        =& Y \cap \bigcup_i B^X_{r_i}(a_i).
+    \end{align}
+    We define
+    \begin{align}
+        U = \bigcup_i B^X_{r_i}(a_i),
+    \end{align}
+    which is an open set in $X$ (by Proposition \ref{union_ball}), and obtain
+    \begin{align}
+        A = U \cap Y.
+    \end{align}
+    (Reverse direction) Suppose there exists an open set $U$ in $X$ such that $A=U\cap Y$. Let $x \in A$. Since $x\in U$ and $U$ is open in $X$, there exists $r>0$ such that
+    \begin{align}
+        B^X_r(x) \subseteq U.
+    \end{align}
+    Intersecting both sides with $Y$, we get
+    \begin{align}
+        B^X_r(x) \cap Y \subseteq U \cap Y = A.
+    \end{align}
+    Applying Lemma \ref{ball_ball_intersect}, we obtain
+    \begin{align}
+        B^Y_r(x) \subseteq A.
+    \end{align}
+    Since $x$ was an arbitrary element of $A$, this shows that $A$ is open in $Y$, completing the proof.
+\end{proof}

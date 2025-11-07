@@ -1,0 +1,848 @@
+\chapter{Dense, completeness and separability}
+    \section{Completeness of metric space}
+    To determine whether a space is complete, we introduce the concept of a Cauchy sequence. At first glance, a Cauchy sequence may seem similar to a convergent sequence. However, a careful examination reveals that they are distinct concepts.
+    \begin{defin}[Cauchy sequence]
+        A sequence $(x_n)_{n\in\mathbb{N}}$ in a metric space $(X,d)$ is called Cauchy if, for every $\epsilon>0$, there exists an integer $N\in \mathbb{N}$ such that for all $n,m\geq N$,
+        \begin{align}
+            d(x_n,x_m)<\epsilon.
+        \end{align}
+        For brevity, we write
+        \begin{align}
+            d(x_n,x_m) \xrightarrow{} 0  \quad \text{as} \quad n,m \to \infty
+        \end{align}
+        or
+        \begin{align}
+            \lim_{m \to \infty}\lim_{n \to \infty} d(x_n,x_m) = 0.
+        \end{align}
+    \end{defin}
+    
+    Now, we introduce another important concept, asymptotic equivalence, which we will later prove to be an equivalence relation between two Cauchy sequences.
+    \begin{defin}[Asymptotically equivalent]
+        Two sequences $(x_n)_{n\in\mathbb{N}}$ and $(y_n)_{n\in\mathbb{N}}$ in a metric space are said to be asymptotically equivalent if
+        \begin{align}
+            \lim_{n \to \infty} d(x_n,y_n) = 0.
+        \end{align}
+        This defines an equivalence relation on the set of sequences.
+    \end{defin}
+    \begin{proof}
+        (Proof for equivalent) The proof follows from verifying the three properties of an equivalence relation.
+
+        \noindent (Reflexivity) For any sequence $(x_n)_{n\in\mathbb{N}}$, we have
+        \begin{align}
+            \lim_{n \to \infty} d(x_n,x_n) = 0,
+        \end{align}
+        so $(x_n)_{n\in\mathbb{N}}$ is asymptotic to itself.
+
+        \noindent (Symmetry) If $\lim_{n \to \infty} d(x_n,y_n) = 0,$ then $\lim_{n \to \infty} d(y_n,x_n) = 0,$ as well, showing symmetry.
+
+        \noindent (Transitivity) If $\lim_{n \to \infty} d(x_n,y_n) = 0,$ and $\lim_{n \to \infty} d(y_n,z_n) = 0,$, then by the triangle inequality,
+        \begin{align}
+            |x_n-z_n|\leq |x_n-y_n|+|y_n-z_n|.
+        \end{align}
+        Taking the limit, we get $\lim_{n \to \infty} d(x_n,z_n) = 0,$, proving transitivity.
+    \end{proof}
+    The following proposition outlines the properties of asymptotic behavior between two Cauchy sequences, further confirming that it defines an equivalence relation.
+    \begin{prop}
+    \label{Asymtotic_property}
+        Let $(x_n)_{n\in\mathbb{N}}$ and $(y_n)_{n\in\mathbb{N}}$ in a metric space be asymptotically equivalent sequences. Then
+        \begin{enumerate}
+            \item If $(x_n)_{n\in\mathbb{N}}$ is a Cauchy sequence, then $(y_n)_{n\in\mathbb{N}}$ is also a Cauchy sequence.
+            \item If $(x_n)_{n\in\mathbb{N}}$ converges to a limit $x$, then $(y_n)_{n\in\mathbb{N}}$ also converges to $x$.
+        \end{enumerate}
+    \end{prop}
+    \begin{proof}
+        (1) Since $(x_n)_{n\in\mathbb{N}}$ is Cauchy, for any $\epsilon >0$, there exists $N$ such that for all $m,n\geq N$,
+        \begin{align}
+            d(x_n-x_m)< \epsilon/2.
+        \end{align}
+        Since $\lim_{n \to \infty} d(x_n,y_n) = 0,$, there exists $N'$ such that for all $n\geq N'$,
+        \begin{align}
+            d(x_n-y_n)< \epsilon/2.
+        \end{align}
+        For $n,m \geq \max (N,N')$, using the triangle inequality,
+        \begin{align}
+            d(y_n-y_m) \leq d(y_n-x_n)+d(x_n-x_m)+d(x_m-y_m) < \epsilon/2+\epsilon/2=\epsilon.
+        \end{align}
+        Thus, $(y_n)_{n\in\mathbb{N}}$ is Cauchy.
+
+        (2) Suppose $\lim_{n \to \infty} x_n = x,$, meaning for any $\epsilon >0$, there exists $N$ such that for all $n\geq N$,
+        \begin{align}
+            d(x_n,x) < \epsilon/2.
+        \end{align}
+        Again, since $\lim_{n \to \infty} d(x_n,y_n) = 0,$, there exists $N'$ such that for all $n\geq N'$,
+        \begin{align}
+            d(x_n,y_n) < \epsilon/2.
+        \end{align}
+        Using the triangle inequality, for all $n\geq \max(N,N')$,
+        \begin{align}
+            d(y_n,x) \leq d(y_n,x_n)+d(x_n,x) < \epsilon/2+\epsilon/2 = \epsilon
+        \end{align}
+        Hence, $(y_n)_{n\in\mathbb{N}}$ also converges to $x$.
+    \end{proof}
+        
+    \begin{prop}
+        A sequence $(x_n)_{n\in\mathbb{N}}$ in a metric space $(X,d)$ is Cauchy if and only if every subsequence $(x_{m_n})_{n\in\mathbb{N}}$ is asymptotically equivalent to $(x_n)_{n\in\mathbb{N}}$.
+    \end{prop}
+    \begin{proof}
+        $(\Rightarrow)$ If $(x_n)_{n\in\mathbb{N}}$ is Cauchy, then every subsequence $(x_{m_n})_{n\in\mathbb{N}}$ is asymptotic to $(x_n)_{n\in\mathbb{N}}$.
+        Since $(x_n)_{n\in\mathbb{N}}$ is Cauchy, for every $\epsilon>0$, there exists $N\in \mathbb{N}$ such that for all $m,n \geq N$,
+        \begin{align}
+            d(x_n,x_m)< \epsilon.
+        \end{align}
+        Consider any subsequence $(x_{m_n})_{n\in\mathbb{N}}$. Since $m_n\geq n \geq N$, we also have
+        \begin{align}
+            d(x_n,x_{m_n})< \epsilon.
+        \end{align}
+        Thus, $d(x_n,x_{m_n})\xrightarrow{} 0$ as $n\to \infty$, proving asymptoticity.
+        
+        \noindent $(\Leftarrow)$ For the sake of contradiction, suppose $(x_n)_{n\in\mathbb{N}}$ is not Cauchy. Then there exists $\epsilon>0$ such that for every $N\in \mathbb{N}$, we can find $m,n\geq N$ satisfying
+        \begin{align}
+            d(x_n,x_m)\geq \epsilon.
+        \end{align}
+        In particular, we can construct a subsequence $(x_{m_n})_{n\in\mathbb{N}}$ such that
+        \begin{align}
+            d(x_n,x_{m_n}) \geq \epsilon.
+        \end{align}
+        This contradicts the assumption that $d(x_n,x_{m_n})\xrightarrow{}0$ for every subsequence.
+        Therefore, $(x_n)_{n\in\mathbb{N}}$ must be Cauchy.
+    \end{proof}
+    We have now formulated the concept of Cauchy sequences. It is straightforward to observe, without proof, that any sequence that converges to a limit in a metric space must be Cauchy. However, the converse is not always true. If every Cauchy sequence in a metric space does converge to a limit, we say that the space is complete, as defined below.
+    \begin{defin}[Completeness of metric space]
+    \label{Cauchy_complete}
+        A metric space $(X,d)$ is said to be complete if every Cauchy sequence $(x_n)_{n\in\mathbb{N}}$ in $X$ converges.
+    \end{defin}
+
+    
+    
+
+    \section{Completeness of real number}
+    In this section, we focus on proving that the real number metric space is complete. Before doing so, we introduce some definitions and prove necessary lemmas that will aid in establishing the completeness of $\mathbb{R}$. The completeness of the real numbers is fundamental in proving various completeness-related properties in metric spaces. We begin by defining intervals in $\mathbb{R}$.
+    \begin{defin}[Interval]
+        Let $a,b\in \mathbb{R}$. We define the following types of intervals.
+        \begin{enumerate}
+            \item closed interval, $[a,b]$,
+            \begin{align}
+                [a,b] = \{ x\in \mathbb{R} \mid a\leq x \leq b \}
+            \end{align}
+            \item open interval, $(a,b)$,
+            \begin{align}
+                (a,b) = \{ x\in \mathbb{R} \mid a < x < b\}
+            \end{align}
+            \item half open intervals, $[a,b), (a,b], [a,\infty)$ and $(\infty,b]$,
+            \begin{align}
+                [a,b) =& \{ x\in \mathbb{R} \mid a \leq x < b\} \\
+                (a,b] =& \{ x\in \mathbb{R} \mid a < x \leq  b\} \\
+                [a,\infty) =& \{ x\in \mathbb{R} \mid a \leq x \} \\
+                (-\infty,b] =& \{ x\in \mathbb{R} \mid x \leq  b\}
+            \end{align}
+        \end{enumerate}
+    \end{defin}
+    We now proceed to prove the nested interval theorem, which plays a crucial role in constructing subsequences needed for proving related theorems.
+    \begin{thm}[Nested interval property]
+        Let $\{I_n\}_{n\in \mathbb{N}}$ be a sequence of nested closed intervals in $\mathbb{R}$ satisfying the following conditions.
+        \begin{enumerate}
+            \item Each interval is of the form $I_n = [a_n, b_n]$ for all $n$.
+            \item The intervals are nested, meaning $I_{n+1}\subseteq I_n$ for all $n$.
+        \end{enumerate}
+        Then, axiom of completeness implies that the intersection of all these intervals is nonempty, i.e.
+        \begin{align}
+            \bigcap^{\infty}_{n=1} I_n\neq \emptyset.
+        \end{align}
+        In other word, 
+        \begin{align}
+            \text{AoC} \Longrightarrow \text{NIP}.
+        \end{align}
+    \end{thm}
+    \begin{proof}
+        Since $I_n$ is nested, we have
+        \begin{align}
+            a_0\leq a_1\leq ...\leq a_n \leq ... \leq b_n \leq ... \leq b_1 \leq b_0.
+        \end{align}
+        Define the set
+        \begin{align}
+            A = \{ a_n\mid n\in\mathbb{N}\}.
+        \end{align}
+        Since $b_n$ is an upper bound for $A$ for all $n$, the set $A$ is bounded above. By the least upper bound property of $\mathbb{R}$, the supremum of $A$ exists, denoted by
+        \begin{align}
+            s= \sup A.
+        \end{align}
+        From the definition of the supremum, we have $a_n\leq s$ for all $n$. Since $b_n$ is an upper bound of $A$, we also have $s \leq b_n$ for all $n$. Thus,
+        \begin{align}
+            a_n \leq s \leq b_n
+        \end{align}
+        for all $n$. This implies that $s$ belongs to every interval $I_n$, so
+        \begin{align}
+            s\in \bigcap^{\infty}_{n=1} I_n.
+        \end{align}
+        Thus, the intersection is nonempty, completing the proof.
+    \end{proof}
+    
+    \begin{thm}[Bolzano-Weierstrass Theorem]
+        Nested interval property and Arch-imedean property implies every bounded sequence $(x_n)_{n\in\mathbb{N}}$ in $\mathbb{R}$ has a convergent subsequence $(x_{m_n})_{n\in\mathbb{N}}$. In other word, 
+        \begin{align}
+            \text{NIP} + \text{AP} \Longrightarrow \text{BWT}.
+        \end{align}
+    \end{thm}
+    \begin{proof}
+        Suppose $(x_n)_{n\in\mathbb{N}}$ is a bounded sequence, meaning there exists a constant $M>0$ such that $|x_n| \leq M$ for all $n\in \mathbb{N}$. We will construct a subsequence of $(x_n)_{n\in\mathbb{N}}$ by repeatedly selecting terms from nested intervals.
+
+        We start by defining the interval $I_0 = [-M, M].$. This interval must contain infinitely many terms of sequence by assumption. We choose $x_{m_0} \in I_0$ to be first term of our subsequence. Next, we split $I_0$ into two half subintervals, namely, $[-M, 0]$ and $[0,M]$. Since the sequence is bounded between $-M$ and $M$, at least one of these subintervals must contain infinitely many terms of the sequence. Let $I_1$ be the subinterval that contains infinitely many terms, and choose $x_{m_1} \in I_1$ with $m_1 > m_0$ to be the first term of our subsequence. 
+        
+        Next, we split the chosen interval $I_1$ into two half subintervals. Again, one of these subintervals must contain infinitely many terms of the sequence. Let $I_2$ be the subinterval that contains infinitely many terms, and choose $x_{m_2} \in I_2$ with $m_2 > m_1$ to be the second term of the subsequence. 
+
+        Repeat this process indefinitely. At each step, split the current interval into half, and select a term from the subsequence that belongs to the chosen subinterval. Denote the subsequence by $(x_{m_n})_{n\in\mathbb{N}}$, where $m_0 < m_1 < m_2 <...$, and the intervals $I_n$ are nested, i.e.,
+        \begin{align}
+            I_{n+1}\subseteq I_n
+        \end{align}
+        for all $n$. The intervals $I_n$ are nested, and as $n \to \infty$, both the supremum and infimum of $I_n$ approach the same limit, $s$. By the nested interval theorem, their intersection consists of a single point,
+        \begin{align}
+            \bigcap^{\infty}_{n=1} I_n = \{s\}.
+        \end{align}
+
+        To show $x_{m_n}\xrightarrow{}s$, let $\epsilon >0$. The distance between any two points $y,z$ in $I_{n}$ satisfies
+        \begin{align}
+            |y-z| \leq   \frac{M}{2^{n-1}}.
+        \end{align}
+        Since for every $M \in \mathbb{R}$, there exists $N_1\in \mathbb{N}$ such that for all $n \geq N_1$,
+        \begin{align}
+            \frac{M}{2^{n-1}} < \frac{1}{n-1}.
+        \end{align}
+        and by the Archimedean Property, there exists $N_2\in \mathbb{N}$ such that for all $n \geq N_2$,
+        \begin{align}
+            \frac{1}{n-1} < \epsilon.
+        \end{align}
+        Taking $N = \max (N_1,N_2)$, we ensure that for all $n \geq N$,
+        \begin{align}
+            \frac{M}{2^{n-1}} < \frac{1}{n-1} < \epsilon
+        \end{align}
+        Since $x_{m_n},s \in I_{n}$, it follows that
+        \begin{align}
+            |x_{m_n}-s| \leq \frac{M}{2^{n-1}} < \epsilon
+        \end{align}
+        for all $n \geq N$, proving that $x_{m_n} \xrightarrow{}s$. This establishes the existence of a convergent subsequence, completing the proof.
+    \end{proof}
+    Before proving the completeness of $\mathbb{R}$, we need one final lemma:
+    \begin{lem}
+    \label{cauchy_bounded}
+        Every cauchy sequence $(x_n)_{n\in\mathbb{N}}$ in $\mathbb{R}$ is bounded.
+    \end{lem}
+    \begin{proof}
+        Since $(x_n)_{n\in\mathbb{N}}$ is a Cauchy sequence, there exists an index $N\in \mathbb{N}$ such that for all $m,n\geq N$,
+        \begin{align}
+            |x_n-x_m|< 1.
+        \end{align}
+        In particular, taking $m=N$, we get
+        \begin{align}
+            |x_n-x_N|<1
+        \end{align}
+        for all $n\geq N$.
+        This implies that all terms $x_n$ for $n\geq N$ are contained in the interval $[x_{N}-1,x_{N}+1]$, meaning they are bounded. 
+        
+        Now, let
+        \begin{align}
+            M' = \max(|x_1|,|x_2|,...,|x_N|).
+        \end{align}
+        Since the first $N$ terms are finite in number, their maximum absolute value exists. Thus, we define
+        \begin{align}
+            M = \max(M',|x_N|+1).
+        \end{align}
+        Then, for all $n\in \mathbb{N}$,
+        \begin{align}
+            |x_n|\leq M.
+        \end{align}
+        This shows that the sequence is bounded, completing the proof.
+    \end{proof}
+    We finally can prove that real number metric space is complete.
+    \begin{thm}
+        The Bolzano-Weierstrass theorem implies that the real number space $\mathbb{R}$ is Cauchy complete. In other word, 
+        \begin{align}
+            \text{BWT} \Longrightarrow \text{CC},
+        \end{align}
+        where $\text{CC}$ denotes Cauchy completeness, as defined in Definition \ref{Cauchy_complete}.
+    \end{thm}
+    \begin{proof}
+        Let $(x_n)_{n\in\mathbb{N}}$ be a Cauchy sequence in $\mathbb{R}$. By the previous lemma, $(x_n)_{n\in\mathbb{N}}$ is bounded. By the Bolzano-Weierstrass theorem, there exists a convergent subsequence $(x_{n_k})_{k\in\mathbb{N}}$ such that
+        \begin{align}
+            \lim_{n\to \infty} x_{n_k} = x.
+        \end{align}
+        for some $x\in \mathbb{R}$. This means that for any $\epsilon >0$, there exists $N \in \mathbb{N}$ such that for all $k\geq N$,
+        \begin{align}
+            |x_{n_k}-x| < \frac{\epsilon}{2}.
+        \end{align}
+        Since $(x_n)_{n\in\mathbb{N}}$ is a Cauchy sequence, for any $\epsilon >0$, there exists $M \in \mathbb{N}$ such that for all $n,m\geq M$,
+        \begin{align}
+            |x_m-x_n| < \frac{\epsilon}{2}.
+        \end{align}
+        Setting $K=\max(N,M)$, we have for all $k,n,m\geq K$,
+        \begin{align}
+            |x_{n_k}-x| < \frac{\epsilon}{2} \quad \text{and} \quad |x_m-x_n| < \frac{\epsilon}{2}.
+        \end{align}
+        Since a subsequence satisfies $n_k \geq k$, we also have for all $n_k,n,m\geq K$,
+        \begin{align}
+            |x_{n_k}-x| < \frac{\epsilon}{2} \quad \text{and} \quad |x_m-x_n| < \frac{\epsilon}{2}.
+        \end{align}
+        Combining two inequalities, we have for all $n_k,n,k\geq K$,
+        \begin{align}
+            |x_n-x_{n_k}|+|x_{n_k}-x| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon
+        \end{align}
+        Using the Triangle Inequality, we obtain
+        \begin{align}
+            n\geq K \Longrightarrow |x_n-x| < \epsilon
+        \end{align}
+        Since this holds for all $\epsilon >0$, it follows that 
+        \begin{align}
+            \lim_{n\to \infty} x_n = x.
+        \end{align}
+        Hence, every Cauchy sequence in $\mathbb{R}$ converges, proving that $\mathbb{R}$ is complete.
+    \end{proof}
+
+    \section{Equivalences of AoC}
+    We have already established that the set of real numbers is Cauchy complete. Additionally, we have indirectly proven the following implication chain.
+    \begin{align}
+        \text{AoC} \Rightarrow \text{NIP} + \text{AP} \Rightarrow \text{BWT} \Rightarrow \text{CC}
+    \end{align}
+    In this section, we aim to prove the extended implication chain
+    \begin{align}
+        \text{AoC} \Rightarrow \text{NIP} + \text{AP} \Rightarrow \text{BWT} \Rightarrow \text{CC} + \text{AP} \Rightarrow \text{MCT} \Rightarrow \text{IVT} \Rightarrow \text{AoC}
+    \end{align}
+    to establish the equivalence of the stated theorems, where $\text{MCT}$ refers to the Monotone Convergence Theorem and $\text{IVT}$ denotes the Intermediate Value Theorem. We first establish that $\text{BWT}$ implies $\text{AP}$.
+    \begin{thm}
+        $\text{BWT} \Longrightarrow \text{AP}$
+    \end{thm}
+    \begin{proof}
+        To establish the Archimedean Property (AP), it suffices to show that the set of natural numbers $\mathbb{N}$ is not bounded above in $\mathbb{R}$. Assume, for contradiction, that $\mathbb{N}$ is bounded above in $\mathbb{R}$. Then there exists some real number $R$ such that
+        \begin{align}
+            n \leq R
+        \end{align}
+        for all $n\in\mathbb{N}$. Consider the sequence $(x_n)_{n\in\mathbb{N}}$ where $x_n = n$. By our assumption, this sequence is bounded, satisfying
+        \begin{align}
+            x_n \leq R.
+        \end{align}
+        By the Bolzano-Weierstrass Theorem (BWT), there exists a convergent subsequence $(x_{m_n})_{n\in\mathbb{N}}$ such that
+        \begin{align}
+            \lim_{n\to \infty} x_{m_n} = x
+        \end{align}
+        This implies that for every $\epsilon >0$, there exists $N \in \mathbb{N}$ such that for all $n \geq N$,
+        \begin{align}
+            |m_n - x| < \epsilon.
+        \end{align}
+        Setting $\epsilon = 1$, we obtain some $N_1 \in \mathbb{N}$ such that for all $n \geq N_1$,
+        \begin{align}
+            x-1 < m_n < x+1.
+        \end{align}
+        or
+        \begin{align}
+            x+1 < m_n +2 < x+3.
+        \end{align}
+        Similarly, shifting the index by 2, there exists $N_2 \in \mathbb{N}$ such that for all $n \geq N_2$,
+        \begin{align}
+            x-1 < m_{n+2} < x+1.
+        \end{align}
+        But $m_{n}+2 \leq m_{n+2}$ holds by the definition of subsequence. Thus, for all $n \geq \max(N_1, N_2)$, this leads to the contradiction
+        \begin{align}
+            x+1 < m_{n}+2 \leq m_{n+2} < x+1.
+        \end{align}
+        Thus, our assumption that $\mathbb{N}$ is bounded above was false, proving the Archimedean Property.
+    \end{proof}
+    Next, we derive the Monotone Convergence Theorem (MCT) from Cauchy Completeness (CC) and the Archimedean Property (AP). Before proceeding, we establish a necessary lemma.
+    \begin{lem}
+    \label{convergence_bounded_above}
+        If a sequence $(x_n)_{n\in \mathbb{N}}$ converges to $L$ and is bounded above by $M$, then $L \leq M$.
+    \end{lem}
+    \begin{proof}
+        Suppose that the limit of $(x_n)_{n\in \mathbb{N}}$ as $n \to \infty$ is $L$. By the definition of convergence, for all $\epsilon >0$, there exists an $N\in\mathbb{N}$ such that for all $n \geq N$, we have
+        \begin{align}
+            L-\epsilon< x_n < L-\epsilon.
+        \end{align}
+        Since $(x_n)_{n\in \mathbb{N}}$ is also bounded above by $M$ for all $n$, it follows that
+        \begin{align}
+            L-\epsilon< x_n \leq M.
+        \end{align}
+        Thus, we obtain
+        \begin{align}
+            L-\epsilon< M.
+        \end{align}
+        To conclude that $L \leq M$, assume for contradiction that $L> M$, or equivalently, $L-M > 0$. Choosing
+        \begin{align}
+            \epsilon = L- M,
+        \end{align}
+        we find
+        \begin{align}
+            L-\epsilon = L- (L- M) = M,
+        \end{align}
+        which contradicts with $L-\epsilon< M$. Therefore, our assumption must be false, and we conclude that $L \leq M$.
+    \end{proof}
+    \begin{thm}[Monotone Convergence Theorem]
+        If the real number system is Cauchy complete and satisfies the Archimedean property, then every monotone increasing sequence $(x_n)_{n\in\mathbb{N}}$ that is bounded above by some $M\in\mathbb{R}$ converges in $\mathbb{R}$, specifically,
+        \begin{align}
+            \lim_{n \to \infty} x_n \leq M.
+        \end{align}
+        In other word,
+        \begin{align}
+            \text{CC} + \text{AP} \Longrightarrow \text{MCT}
+        \end{align}
+    \end{thm}
+    \begin{proof}
+        Suppose, for contradiction, that $(x_n)_{n\in \mathbb{N}}$ is not a Cauchy sequence. Then there exists $\epsilon >0$ such that for all $N\in \mathbb{N}$, we can find indices $m>n\geq N$ satisfying
+        \begin{align}
+            |x_m - x_n| > \epsilon.
+        \end{align}
+        Since $(x_n)_{n\in \mathbb{N}}$ is monotone increasing sequence, this simplifies to
+        \begin{align}
+            x_m - x_n > \epsilon.
+        \end{align}
+        Given that $\epsilon>0$ exists, we fix this $\epsilon$. Choosing some $n_0 \in \mathbb{N}$, we can ensure the existence of $n_1>n_0\geq n_0$ such that
+        \begin{align}
+            x_{n_1} - x_{n_0} > \epsilon
+        \end{align}
+        Likewise, upon selecting $n_1 \in \mathbb{N}$, we can guarantee the existence of $n_2>n_1\geq n_1$ such that
+        \begin{align}
+            x_{n_2} - x_{n_1} > \epsilon
+        \end{align}
+        By repeating this process, we construct a sequence satisfying, for all $i\in\mathbb{N}$,
+        \begin{align}
+            x_{n_{i+1}} - x_{n_i} > \epsilon
+        \end{align}
+        Consequently, for all $r\in\mathbb{N}$, it follows that
+        \begin{align}
+            x_{n_{r}} - x_{n_0} > r\epsilon.
+        \end{align}
+        Now, we select
+        \begin{align}
+            r > \frac{M-x_{n_0}}{\epsilon},
+        \end{align}
+        which is always feasible due to the Archimedean property. This yields
+        \begin{align}
+            x_{n_{r}} - x_{n_0} > M-x_{n_0},
+        \end{align}
+        which simplifies to
+        \begin{align}
+            x_{n_{r}} > M,
+        \end{align}
+        However, this contradicts the assumption that $(x_n)_{n\in \mathbb{N}}$ is bounded above by $M$. This contradiction establishes that our initial assumption was false, and thus, $(x_n)_{n\in \mathbb{N}}$ must be a Cauchy sequence. By Cauchy completeness, it converges, and the previous lemma ensures that its limit is less than or equal to $M$, completing the proof.
+    \end{proof}
+    Next, we establish the Intermediate Value Theorem (IVT) using the Monotone Convergence Theorem (MCT).
+    \begin{thm}[Intermediate value theorem]
+        If every monotone increasing sequence, $(x_n)_{n\in\mathbb{N}}$ that is bounded above by $M\in\mathbb{R}$ converges in $\mathbb{R}$, satisfying
+        \begin{align}
+            \lim_{n \to \infty} x_n \leq M,
+        \end{align}
+        then for any continuous function $f:[a,b] \xrightarrow{} \mathbb{R}$, if $f(a)< c < f(b)$ or $f(b) < c < f(a)$, there exists $x_0\in (a,b)$ such that $f(x_0) = c$. In other word,
+        \begin{align}
+            \text{MCT} \Longrightarrow \text{IVT}
+        \end{align}
+    \end{thm}
+    \begin{proof}
+        Define the sequence of nested intervals $[a_n, b_n]$ recursively, $a_0 = a$ and $b_0 = b$. At each step, take the midpoint
+        \begin{align}
+            m_n = \frac{a_n+b_n}{2} \in (a,b).
+        \end{align}
+        If $f(m_n) \leq c$, set
+        \begin{align}
+            a_{n+1} = m_n \quad \text{and} \quad b_{n+1} = b_n,
+        \end{align}
+        otherwise, set
+        \begin{align}
+            a_{n+1} = a_n \quad \text{and} \quad b_{n+1} = m_n,
+        \end{align}
+        This process defines two sequences, $(a_n)_{n\in \mathbb{N}}$ and $(b_n)_{n\in \mathbb{N}}$, which are, respectively, increasing and decreasing, and both are bounded since they are nested interval. By monotone convergence theorem, both sequences must converge to some point. Moreover, the distance between two sequences are given by
+        \begin{align}
+            |b_n-a_n| = \frac{1}{2^n}|b-a|
+        \end{align}
+        We have
+        \begin{align}
+            \lim_{n \to \infty}|b_n-a_n| = \lim_{n \to \infty}\frac{1}{2^n}|b-a| =0,
+        \end{align}
+        which shows that both sequences are asymptotically equivalent. By Proposition \ref{Asymtotic_property}, they converge to the same limit $x_0$. By continuity,
+        \begin{align}
+            \lim_{n \to \infty} f(a_n) = f(x_0) \quad \text{and} \quad \lim_{n \to \infty} f(b_n) = f(x_0).
+        \end{align}
+        Since $f(a_n)$ is bounded above by $c$ and $f(b_n)$ is bounded below by $c$. Monotone convergence theorem ensures
+        \begin{align}
+            \lim_{n \to \infty} f(a_n) = f(x_0) \leq c \quad \text{and} \quad \lim_{n \to \infty} f(b_n) = f(x_0) \geq c.
+        \end{align}
+        Thus, $f(x_0) = c$, completing the proof.
+    \end{proof}
+    Finally, we conclude the proof of the equivalence chain by deriving the Axiom of Completeness (AoC) from the Intermediate Value Theorem (IVT).
+    \begin{thm}
+        If for any continuous function $f:[a,b] \xrightarrow{} \mathbb{R}$, whenever $f(a)< c < f(b)$ or $f(b) < c < f(a)$, there exists some $x_0\in (a,b)$ such that $f(x_0) = c$, then it follows that for any nonempty, bounded-above subset $S\subseteq \mathbb{R}$, there exists $u\in R$ such that
+        \begin{align}
+                u = \sup S.
+        \end{align}
+        In other word,
+        \begin{align}
+            \text{IVT} \Longrightarrow \text{AoC}.
+        \end{align}
+    \end{thm}
+    \begin{proof}
+        Suppose $S\subseteq \mathbb{R}$ is a nonempty set that is bounded above but does not have a least upper bound. We construct a function $f:\mathbb{R} \xrightarrow{} \mathbb{R}$ defined as
+        \begin{align}
+            f(x) = 
+            \begin{cases}
+                1 & \text{$x$ is upper bound of $S$},\\
+                0 & \text{$x$ is not upper bound of $S$}.
+            \end{cases}
+        \end{align}
+        Let $a\in S$ and $b$ be an upper bound of $S$. Then, for some $a-1 <b$, we have
+        \begin{align}
+            f(a-1) = 0 \quad \text{and} \quad f(b)=1.
+        \end{align}
+        By construction, there is no $c\in (a-1,c)$ such that
+        \begin{align}
+            f(a-1) < 1/2 < f(b).
+        \end{align}
+        If we can show that $f$ is continuous, we obtain a contradiction to the Intermediate Value Theorem, which will complete the proof.
+        To prove $f$ is continuous, we must show that for any $x$, there exists an open interval $(c,d)$ containing $x$ such that $f(y)=f(x)$ for all $y\in (c,d)$. Note that this definition of continuity applies specifically to this function $f$. 
+        
+        Suppose $f(x) = 0$, meaning $x$ is not an upper bound of $S$. Then there exists some $d \in S$ such that $x<d$, so $x \in (-\infty,d)$. By the definition of $f$, we have
+        \begin{align}
+            f(y) =f(x) = 0
+        \end{align}
+        for all $y\in (-\infty,d)$.
+
+        Now, suppose $f(x) =1$. Since $x$ is an upper bound of $S$ but not the least upper bound, there must exist some $c < x$ such that $c$ is also an upper bound of $S$ and $x\in (c,\infty)$. By the definition of $f$, we have
+        \begin{align}
+            f(y) =f(x) = 1
+        \end{align}
+        for all $y\in (c,\infty)$. 
+        
+        Thus, $f$ is continuous, contradicting the Intermediate Value Theorem. This contradiction proves the theorem.
+    \end{proof}
+    Therefore, we have established the following chain of implications
+    \begin{align}
+        \text{AoC} \Rightarrow \text{NIP} + \text{AP} \Rightarrow \text{BWT} \Rightarrow \text{CC} + \text{AP} \Rightarrow \text{MCT} \Rightarrow \text{IVT} \Rightarrow \text{AoC}.
+    \end{align}
+    Hence, we conclude the equivalence
+    \begin{align}
+        \text{AoC} \Leftrightarrow \text{NIP} + \text{AP} \Leftrightarrow \text{BWT} \Leftrightarrow \text{CC} + \text{AP} \Leftrightarrow \text{MCT} \Leftrightarrow \text{IVT}.
+    \end{align}
+
+    
+    \section{Completion of metric space}
+    Before we study the completion of a metric space, it is essential to first understand the concept of a dense set, which plays a key role in characterizing the structure of a metric space.
+    \begin{defin}[Dense]
+        Suppose $A \subseteq X$. We say $A$ is dense in $X$ iff $\bar{A} = X$.
+    \end{defin}
+    There are several equivalent definitions of a dense set. Before stating them, we introduce two related concepts, they are isolated points and limit points.
+    \begin{defin}[Isolated point]
+        Let $A \subseteq X$ and $a\in A$. The point $a$ is called an isolated point of $A$ if there exists $\epsilon>0$ such that $B_\epsilon(a) \cap A = \{a\}$, meaning $a$ has an open ball containing no other points of $A$.
+    \end{defin}
+    \begin{defin}[Limit point]
+        Let $A \subseteq X$ and $b\in X$. The point $b$ is a limit point of $A$ if, for every $\epsilon>0$, there exists $a\in A$ with $a \neq b$ such that $a \in B_\epsilon(b) \cap A$. In other words, every open ball of $b$ contains at least one point of $A$ distinct from $b$ itself.
+    \end{defin}
+    \begin{thm}[Dense]
+        Suppose $A \subseteq X$. The following statements are equivalent.
+        \begin{enumerate}
+            \item $A$ is dense in $X$.
+            \item for all $x\in X$, $x$ is limit point of $A$, or $x\in A$.
+            \item For every non-empty open set $U$, $U\cap A = \emptyset$.
+            \item For every $x\in X$, there is a sequence $(x_n)_{n\in \mathbb{N}}$ from $A$ such that
+            \begin{align}
+                \lim_{n \to \infty}x_n = x.
+            \end{align}
+        \end{enumerate}
+    \end{thm}
+    \begin{proof}
+        To be completed.
+    \end{proof}
+    In addition to dense sets, we are also interested in nowhere dense sets, defined as follows.
+    \begin{defin}[Nowhere dense]
+        Suppose $A \subseteq X$. We say $A$ is nowhere dense if and only if $(\bar{A})^\circ = \emptyset$
+    \end{defin}
+    \begin{thm}[Nowhere dense]
+        Suppose $A \subseteq X$. The following statements are equivalent.
+        \begin{enumerate}
+            \item $A$ is nowhere dense in $X$.
+            \item $X \backslash \bar{A}$ is dense in $X$.
+            \item There exists an open set $U$ such that $\bar{A} = \partial U$.
+        \end{enumerate}
+    \end{thm}
+    \begin{proof}
+        To be completed.
+    \end{proof}
+    To understand the completion of a metric space, we also need to define the concepts of isometry and equivalence classes.
+    \begin{defin}[Isometry]
+        Suppose we have two metric spaces, $(X,d_X)$ and $(Y,d_Y)$. A function $f:X\xrightarrow{}Y$ is called isometry or distance preserving map if for any $a,b\in X$, we have
+        \begin{align}
+            d_X(a,b) = d_Y(f(a),f(b)).
+        \end{align}
+    \end{defin}
+    \begin{defin}[Equivalent class]
+        An equivalent class of element $a$ is a set defined by
+        \begin{align}
+            [a] = \{ x \in X \mid [a]\sim x \}.
+        \end{align}
+    \end{defin}
+    We are now equipped with the necessary tools to define the completion of a metric space.
+    \begin{defin}[Completion]
+        Suppose we have a metric space $(X,d)$. A complete metric space $(\widetilde{X},\Tilde{d})$ is a completion of $(X,d)$ if there exists a function $f:X \xrightarrow{} \widetilde{X}$ such that
+        \begin{enumerate}
+            \item The function $f$ is an isometry,
+            \item the image $f[X]$ is dense in $\widetilde{X}$.
+        \end{enumerate}
+    \end{defin}
+    Before we prove that every metric space admits a completion, we first state a useful criterion for completeness.
+    \begin{thm}[Completeness Criterion]
+        Let $(X,d)$ be a metric space. Let $A \subseteq X$ be dense in $X$. Suppose that every Cauchy sequence in $A$ converges in $X$. Then $(X,d)$ is complete.
+    \end{thm}
+    \begin{proof}
+        Let $(x_n)_{n\in \mathbb{N}}$ be a Cauchy sequence in $X$. For each $n\in \mathbb{N}$, consider the open ball $B_{1/n}(x_n)$ centered at $x_n$ with radius $1/n$. Since $A$ is dense in $X$, each such ball intersects $A$. Therefore, we can select a sequence $(y_n)_{n\in\mathbb{N}}$ in $A$ such that $y_n \neq x_n$ and
+        \begin{align}
+            y_n \in B_{1/n}(x_n) \cap A,
+        \end{align}
+        for all $n$.
+        
+        We now show that the sequence $(y_n)_{n\in\mathbb{N}}$ is Cauchy. Let $\epsilon >0$. Since $(x_n)_{n\in \mathbb{N}}$ is a Cauchy sequence, there exists $N' \in \mathbb{N}$ such that for all $n,m \geq N'$,
+        \begin{align}
+            d(x_n,x_m) < \frac{\epsilon}{3}.
+        \end{align}
+
+        Let $N \in \mathbb{N}$ be such that $N > N'$ and $N > 3/\epsilon$. Then for all $n,m \geq N$, it follows that
+        \begin{align}
+            n,m \geq N'
+        \end{align}
+        and 
+        \begin{align}
+            \frac{1}{n},\frac{1}{m} \leq \frac{1}{N} < \frac{\epsilon}{3}.
+        \end{align}
+        Now, using the triangle inequality, we have
+        \begin{align}
+            d(y_n,y_m) \leq & d(y_n,x_n) + d(x_n,x_m) + d(x_m,y_m) , \\
+            d(y_n,y_m) < & \frac{1}{n} + \frac{\epsilon}{3} + \frac{1}{m}<\frac{\epsilon}{3} + \frac{\epsilon}{3} + \frac{\epsilon}{3} < \epsilon.
+        \end{align}
+        Hence, $(y_n)_{n\in\mathbb{N}}$ is a Cauchy sequence in $A$. By assumption, it converges to some limit $y\in X$. We now show that the original sequence $(x_n)_{n\in \mathbb{N}}$ also converges to the same limit $y\in X$.
+
+        Let $\epsilon >0$. Since $(y_n)_{n\in\mathbb{N}}$ converges to $y$, there exists $N'\in\mathbb{N}$ such that for all $n \geq N'$,
+        \begin{align}
+            d(y_n, y) < \frac{\epsilon}{2}.
+        \end{align}
+        Now choose $N \in \mathbb{N}$ such that $N > N'$ and $N > 2/\epsilon$. Then for all $n \geq N$, we have
+        \begin{align}
+            n \geq N' \quad\text{and}\quad \frac{1}{n}\leq \frac{1}{N} <\frac{\epsilon}{2}.
+        \end{align}
+        Applying the triangle inequality gives
+        \begin{align}
+            d(x_n, y) \leq  d(x_n, y_n) + d(y_n, y) < \frac{1}{n} + \frac{\epsilon}{2}<  \frac{\epsilon}{2} + \frac{\epsilon}{2} <  \epsilon.
+        \end{align}
+        Hence, $(x_n)_{n\in \mathbb{N}}$ converges to $y\in X$, completing the proof.
+    \end{proof}
+    
+    We are now ready to prove that every metric space has a completion.
+    \begin{thm}[Completion of a Metric Space]
+        For all metric space $(X,d)$, there exists a metric space $(\widetilde{X},\Tilde{d})$ such that $(\widetilde{X},\Tilde{d})$ is completion of $(X,d)$.
+    \end{thm}
+    \begin{proof}
+        We now construct the space $(\widetilde{X},\Tilde{d})$. Define the set
+        \begin{align}
+            C(X) = \{ (x_n)_{n\in\mathbb{N}} \mid (x_n)_{n\in\mathbb{N}} \text{ is Cauchy and } x_n \in X \}.
+        \end{align}
+        That is, $C(X)$ is the collection of all Cauchy sequences in $X$. For any two Cauchy sequences $(x_n)_{n\in\mathbb{N}}$, $(y_n)_{n\in\mathbb{N}}$ in $C(X)$, the sequence $d(x_n,y_n)_{n\in\mathbb{N}}$ is also a Cauchy sequence in $\mathbb{R}$, since $\mathbb{R}$ is complete. To simplify notation, we write 
+        \begin{align}
+            \bold{x} = &(x_n)_{n\in\mathbb{N}}.
+        \end{align}
+        However, a problem arises, namely, two distinct Cauchy sequences can be asymptotically equivalent, meaning the distance between their terms tends to zero. This violates the identity of indiscernibles property required for a metric. To resolve this, we define an equivalence relation on $C(X)$ and construct a new set of equivalence classes,
+        \begin{align}
+            \widetilde{X} = \{ [\bold{x}] \mid  \bold{x}\in C(X) \}.
+        \end{align}
+        Now define a function $\Tilde{d}:\widetilde{X}\times\widetilde{X} \xrightarrow{} \mathbb{R}$ by
+        \begin{align}
+            \Tilde{d}([\bold{x}],[\bold{y}]) = \lim_{n\to\infty} d(x_n, y_n)
+        \end{align}
+        where $\bold{x}=(x_n)_{n\in\mathbb{N}}$ and $\bold{y}=(y_n)_{n\in\mathbb{N}}$ are any representatives from their respective equivalence classes. This limit exists and is well-defined due to the completeness of $\mathbb{R}$ and the asymptotic closeness of equivalent sequences. 
+        We now verify that $\Tilde{d}$ satisfies the properties of a metric. Given sequences $x_n, y_n, z_n \in X$, the original metric $d$ satisfies
+        \begin{align}
+            d(x_n, y_n) = & d(y_n, x_n), \\
+            d(x_n, y_n) \leq & d(x_n, z_n) + d(z_n, y_n),\\
+            d(x_n, y_n) = & 0 \Longleftrightarrow x_n = y_n.
+        \end{align}
+        Taking limit for both side, we have
+        \begin{align}
+            \lim_{n\to\infty} d(x_n, y_n) = & \lim_{n\to\infty} d(y_n, x_n), \\
+            \lim_{n\to\infty} d(x_n, y_n) \leq & \lim_{n\to\infty} d(x_n, z_n) + \lim_{n\to\infty} d(z_n, y_n), \\
+            \lim_{n\to\infty} d(x_n, y_n) = & 0 \Longleftrightarrow \lim_{n\to\infty}x_n = \lim_{n\to\infty}y_n.
+        \end{align}
+        or
+        \begin{align}
+            \Tilde{d}([\bold{x}],[\bold{y}]) =& \Tilde{d}([\bold{y}],[\bold{x}]), \\
+            \Tilde{d}([\bold{x}],[\bold{y}]) \leq & \Tilde{d}([\bold{x}],[\bold{z}]) + \Tilde{d}([\bold{z}],[\bold{y}]).\\
+            \Tilde{d}([\bold{x}],[\bold{y}]) = & 0 \Longleftrightarrow [\bold{x}] = [\bold{y}].
+        \end{align}
+        Hence, $(\widetilde{X},\Tilde{d})$ is a well-defined metric space.
+
+
+        We now establish the existence of an isometry $f: X \xrightarrow{} \widetilde{X}$. For any $x\in X$, consider the constant sequence $\bold{\hat{x}} = (x)_{n\in \mathbb{N}} \in C(X)$, which is trivially a Cauchy sequence in $X$. Let $[\bold{\hat{x}}] \in \widetilde{X}$ denote the equivalence class of this constant sequence. We define a map $f: X \xrightarrow{} \widetilde{X}$ by
+        \begin{align}
+            f(x) = [\bold{\hat{x}}].
+        \end{align}
+        We now verify that $f$ is an isometry between $(X,d)$ and $(\widetilde{X}, \Tilde{d})$. For any $x,y\in X$, we compute
+        \begin{align}
+            \Tilde{d}(f(x), f(y)) = \Tilde{d}([\bold{\hat{x}}], [\bold{\hat{y}}]) = \lim_{n\to\infty} d(x, y) = d(x, y).
+        \end{align}
+        This shows that $f$ preserves distances and is therefore an isometry from $X$ into $\widetilde{X}$.
+
+        Next, we show that the image $f[X]$ is dense in $\widetilde{X}$. Let $[\bold{x}] \in \widetilde{X}$ be arbitrary. Since $\bold{x} = (x_n)_{n\in\mathbb{N}}$ is a Cauchy sequence, for any $\epsilon > 0$, there exists $N\in\mathbb{N}$ such that for all $n,m \geq N$,
+        \begin{align}
+            d(x_n,x_m) < \frac{\epsilon}{2}.
+        \end{align}
+        Consider the constant sequence $\bold{\hat{x}}_N=(x_N)_{n\in \mathbb{N}}$, and let $[\bold{\hat{x}}_N]\in \widetilde{X}$ be its equivalence class. Then we have
+        \begin{align}
+            \Tilde{d}([\bold{\hat{x}}_N], [\bold{x}]) = \lim_{n\to\infty} d(x_N, x_n) \leq \frac{\epsilon}{2} < \epsilon.
+        \end{align}
+        This implies that $[\bold{\hat{x}}_N] \in B_\epsilon([\bold{x}]) \cap f[X]$ for all $\epsilon >0$. Hence, every point in $\widetilde{X}$ can be approximated arbitrarily closely by elements in the image of $f$, proving that $f[X]$ is dense in $\widetilde{X}$.
+
+        Finally, we show that $\widetilde{X}$ is complete. According to the criterion for completeness, it suffices to demonstrate that every Cauchy sequence in the dense subset $f[X]\subseteq \widetilde{X}$ has a limit in $\widetilde{X}$. 
+        
+        Let $([\bold{\hat{x}}_n])_{n\in\mathbb{N}}$ be a Cauchy sequence in $f[X]$, where each $[\bold{\hat{x}}_n]$ corresponds to a constant Cauchy sequence, i.e., $\bold{\hat{x}}_n=(x_n)_{k\in\mathbb{N}}$ with $x_n \in X$ for each $n$. Since $f$ is an isometry, we have
+        \begin{align}
+            \Tilde{d}(f(x_n), f(x_m)) = \Tilde{d}([\bold{\hat{x}}_n], [\bold{\hat{x}}_m]) = d(x_n, x_m).
+        \end{align}
+        Thus, the sequence $(x_n)_{n\in\mathbb{N}}$ is Cauchy. Define the equivalence class of this sequence as $[\bold{x}] \in \widetilde{X}$, where $\bold{x} = (x_n)_{n\in\mathbb{N}}$. We now show that $([\bold{\hat{x}}_n])_{n\in\mathbb{N}}$ converges to $[\bold{x}]$ in $\widetilde{X}$. Given $\epsilon >0$, since $(x_n)_{n\in\mathbb{N}}$ is Cauchy in $X$, there exists $N \in \mathbb{N}$ such that for all $m,n \geq N$,
+        \begin{align}
+            d(x_n,x_m) < \frac{\epsilon}{2}.
+        \end{align}
+        Then for all $n\geq N$, it follows that
+        \begin{align}
+            \Tilde{d}([\bold{\hat{x}}_n], [\bold{x}]) = \lim_{m\to\infty} d(x_n, x_m) \leq \frac{\epsilon}{2} < \epsilon.
+        \end{align}
+        Hence, $[\bold{\hat{x}}_n] \to [\bold{x}]$ in $\widetilde{X}$, completing the proof that $\widetilde{X}$ is complete.
+    \end{proof}
+    We conclude with a useful proposition that facilitates the proof of completeness in subspace contexts.
+    \begin{prop}
+        Let $X$ be completed metric spaces. Then a subspace $F\subseteq X$ is complete $\Longleftrightarrow$ $F$ is closed in $X$.
+    \end{prop}
+    \begin{proof}
+        ($\Rightarrow$) Suppose $F\subseteq X$ is complete, meaning that every Cauchy sequence in $F$ converges to a point in $F$. Let $x\in \bar{F}$ (the closure of $F$). We aim to show that $x \in F$. By Proposition \ref{closure_sequence}, there exists a sequence $(x_n)_{n\in\mathbb{N}}$ in $F$ that converges to $x$. Since every convergent sequence is Cauchy, $(x_n)_{n\in \mathbb{N}}$ is a Cauchy sequence in $F$. Because $F$ is complete, this sequence must converge to a limit in $F$. But its limit is $x$, so $x\in F$, as required. This completes the proof.
+
+
+        ($\Leftarrow$) Suppose $F$ is closed in $X$, and let $(x_n)_{n\in \mathbb{N}}$ be a Cauchy sequence in $F$. Since $X$ is complete, the sequence $(x_n)_{n\in \mathbb{N}}$ converges to some limit $x\in X$. By Proposition \ref{closure_sequence}, the limit of $(x_n)_{n\in \mathbb{N}}$ must lie in the closure $\bar{F}$. But $F$ is closed, so $\bar{F} = F$, which implies $x\in F$. Therefore, every Cauchy sequence in $F$ converges to a point in $F$, and thus $F$ is complete.
+    \end{proof}
+
+    The next theorem and its corollary, called Baire's Category theorem, is an important results combining the concept of completeness of metric space and dense set. 
+    \begin{thm}[Baire category theorem]
+        Suppose $X$ is complete metric space. Suppose $A_n\subseteq X$ are open and dense in $X$. Then
+        \begin{align}
+            \bigcap_{n\in\mathbb{N}} A_n
+        \end{align}
+        is dense in $X$.
+    \end{thm}
+    \begin{proof}
+        Suppose 
+        \begin{align}
+            Y = \bigcap_{n\in\mathbb{N}} A_n,
+        \end{align}
+        where each $A_n$ is open and dense in a complete metric space $X$. Let $B_r(x)$ be any open ball in $X$. Our goal is to construct a point $y\in Y \cap B_r(x)$, meaning we want $y\in A_n$ for all $n$, and $y\in B_r(x)$. 
+
+        We begin by setting $B_{r_0}(x_0) = B_r(x)$. Since $A_n$ is dense in $X$ by assumption, there exists a point $x_1 \in B_{r_0}(x_0) \cap A_0$. Moreover, because both $A_0$ and $B_{r_0}(x_0)$ are open, their intersection $A_0 \cap B_{r_0}(x_0)$ is also open. Therefore, we can find an open ball $B_{r_1}(x_1) \subseteq A_0\cap B_{r_0}(x_0)$.
+
+        Continuing this process, we construct a sequence of nested open balls satisfying
+        \begin{align}
+            x_{n+1} \in B_{r_{n+1}}(x_{n+1}) \subseteq A_n\cap B_{r_n}(x_n).
+        \end{align}
+        We can further ensure that the radii satisfy
+        \begin{align}
+            r_n \to 0
+        \end{align}
+        and
+        \begin{align}
+            \overline{B_{r_{n+1}}(x_{n+1})} \subseteq  B_{r_n}(x_n).
+        \end{align}
+        This guarantees that the sequence $(x_n)_{n\in\mathbb{N}}$ is Cauchy. Since $X$ is complete, the sequence converges to some point $y\in X$.
+        
+        Now we need to verify that $y\in A_n$ for all $n$, and $y\in B_r(x)$. By construction, $x_{n+1} \in B_{r_{n+1}}(x_{n+1})$, and since $\overline{B_{r_{n+1}}(x_{n+1})} \subseteq  B_{r_n}(x_n)$, it follows that for all $m> n$, $x_m \in B_{r_{n+1}}(x_{n+1})$. Taking the limit as $m \to \infty$, we find that the limit point $y$ must lie in the closure of each ball $B_{r_{n+1}}(x_{n+1})$, i.e.,
+        \begin{align}
+            y\in\overline{B_{r_{n+1}}(x_{n+1})}.
+        \end{align}
+        Therefore, $y \in  B_{r_n}(x_n)$ for all $n$, and hence
+        \begin{align}
+            y \in \bigcap_{n\in\mathbb{N}} B_{r_n}(x_n)
+        \end{align}
+        By the construction of the nested balls, we have
+        \begin{align}
+            \bigcap_{n\in\mathbb{N}} B_{r_n}(x_n) \subseteq  B_{r_1}(x_1) \cap \bigcap_{n\in\mathbb{N}}A_n = B_r(x) \cap Y.
+        \end{align}
+        Thus,
+        \begin{align}
+            y \in B_r(x) \cap Y,
+        \end{align}
+        which completes the proof.
+    \end{proof}
+    
+    \begin{coro}[Baire category theorem]
+        Suppose $X$ is complete metric space and $X \neq \emptyset$. Suppose $A_n\subseteq X$ are nowhere dense in $X$. Then
+        \begin{align}
+            \bigcup_{n\in\mathbb{N}} A_n \neq X.
+        \end{align}
+    \end{coro}
+    \begin{proof}
+        Assume, for the sake of contradiction, that
+        \begin{align}
+            \bigcup_{n\in\mathbb{N}} A_n = X.
+        \end{align}
+        or equivalently,
+        \begin{align}
+            \bigcup_{n\in\mathbb{N}} \bar{A}_n = X.
+        \end{align}
+        since each $A_n$ is nowhere dense and $\bar{A}_n$ is also nowhere dense. Then the complement of each $\bar{A}_n$, namely $X\backslash\bar{A}_n$, is open and dense in $X$. It follows that
+        \begin{align}
+            \bigcup_{n\in\mathbb{N}} X\backslash\bar{A}_n = \emptyset
+        \end{align}
+        However, this contradicts the Baire Category Theorem, which states that a countable intersection of open dense subsets in a complete metric space is dense and thus, cannot be empty. Therefore,
+        \begin{align}
+            \bigcup_{n\in\mathbb{N}} A_n \neq X.
+        \end{align}
+    \end{proof}
+
+    \section{Banach fixed point theorem}
+    We have proved that every metric space can be completed or have a completion. Next, it is essential to define the following concept, called uniformly continuous function.
+    \begin{defin}
+        Suppose $f:X\xrightarrow{}Y$ is a function. We say $f$ to be uniformly continuous if for all $\epsilon>0$, there exists $\delta >0$ such that for all $x\in X$, we have 
+        \begin{align}
+            f(B_\delta^X(x))\subseteq B_\epsilon^Y(f(x)).
+        \end{align}
+    \end{defin}
+    Now, we cannot ensure the ability of a function to map Cauchy sequence to another Cauchy sequence. But we can show that as long as the function is uniformly continuous, this ability is secured, as shown in next proposition.
+    \begin{prop}
+        Suppose $f:X\xrightarrow{}Y$ is a uniformly continuous function. Suppose $(x_n)_{n\in \mathbb{N}}$ is Cauchy sequence in $X$. Then $(f(x_n))_{n\in \mathbb{N}}$ is Cauchy.
+    \end{prop}
+    \begin{proof}
+        By definition of uniformly continuous, we have for all $\epsilon>0$, there exists $\delta >0$ such that for all $x,x'\in X$, we have 
+        \begin{align}
+            d_X(x,x') < \delta \Rightarrow d_Y(f(x),f(x')) < \epsilon.
+        \end{align}
+        This implies more specific case, which is for all $\epsilon>0$, there exists $N \in \mathbb{N}$ such that for all $m,n\geq N$ we have
+        \begin{align}
+            d_X(x_n,x_m) < \delta \Rightarrow d_Y(f(x_n),f(x_m)) < \epsilon.
+        \end{align}
+        This completes the proof.
+    \end{proof}
+
+    \begin{prop}
+        Suppose $f:X\xrightarrow{}Y$ is a uniformly continuous function. Suppose $(x_n)_{n\in \mathbb{N}}$ and $(y_n)_{n\in \mathbb{N}}$ are asymptotic in $X$. Then $(f(x_n))_{n\in \mathbb{N}}$ and $(f(y_n))_{n\in \mathbb{N}}$ are asymptotic.
+    \end{prop}
+    \begin{proof}
+        Assume $f$ is uniformly continuous and $(x_n)_{n\in \mathbb{N}}$ and $(y_n)_{n\in \mathbb{N}}$ are asymptotic. So, we have 
+        \begin{align}
+            \lim_{n \to \infty} d_X(x_n,y_n) = 0
+        \end{align}
+        We need to show that
+        \begin{align}
+            \lim_{n \to \infty} d_Y(f(x_n),f(y_n)) = 0
+        \end{align}
+        Let $\epsilon>0$. By uniform continuity of $f$, there exists $\delta >0$ such that for all $x,y\in X$, we have
+        \begin{align}
+            d_X(x,y) < \delta \Rightarrow d_Y(f(x),f(y)) < \epsilon.
+        \end{align}
+        Since 
+        \begin{align}
+            \lim_{n \to \infty} d_X(x_n,y_n) = 0,
+        \end{align}
+        there must exists $N \in \mathbb{N}$ such that for all $n\geq N$, we have
+        \begin{align}
+            d_X(x_n,y_n) < \delta
+        \end{align}
+        Then for all $n\geq N$, we have 
+        \begin{align}
+            d_Y(f(x),f(y)) < \epsilon,
+        \end{align}
+        completing the proof.
+    \end{proof}

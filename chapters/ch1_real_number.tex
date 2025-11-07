@@ -1,0 +1,181 @@
+\chapter{Axiomatic definition of real number}
+\section{Real number as a complete ordered field}
+It is essential to understand the properties of a field to grasp more advanced topics such as real analysis and functional analysis. We formally define a field in the following definition.
+\begin{defin}[Field]
+    A field is a triplet $(\mathbb{F},+,\times)$ where $\mathbb{F}$ is a set, $+$ and $\times$ are function called addition and multiplication, respectively. These functions,
+    \begin{align}
+        +:\mathbb{F}\times \mathbb{F} \xrightarrow{} \mathbb{F} \quad \text{and} \quad \times:\mathbb{F}\times \mathbb{F} \xrightarrow{} \mathbb{F}
+    \end{align}
+        must satisfy the following axioms for all $a,b,c \in X$,
+    \begin{enumerate}
+        \item (Associative)
+        \begin{align}
+            (a+b)+c = a+(b+c) \quad \text{and} \quad (a\times b)\times c = a\times(b\times c)
+        \end{align}
+        \item (Commutativity)
+        \begin{align}
+            a+b = b+a \quad \text{and} \quad a\times b = b\times a
+        \end{align}
+        \item (Distributivity)
+        \begin{align}
+            a\times (b+c) = a\times b + a \times c
+        \end{align}
+    \end{enumerate}
+    Additionally, $(\mathbb{F},+,\times)$ must satisfy the following conditions.
+    \begin{enumerate}
+        \item (Identity elements) There exists distinct elements $0,1 \in \mathbb{F}$ such that for all $a\in \mathbb{F}$,
+        \begin{align}
+            a+0 = a \quad \text{and} \quad a\times 1 = a
+        \end{align}
+        \item (Additive inverses) For every $a\in \mathbb{F}$, there exists $-a\in \mathbb{F}$ such that
+        \begin{align}
+            a+ (-a) = 0.
+        \end{align}
+        \item (Multiplicative inverses) For every $a \neq 0$ in $\mathbb{F}$, there exists $a^{-1}\in \mathbb{F}$ such that
+        \begin{align}
+            a\times a^{-1} = 1.
+        \end{align}
+    \end{enumerate}
+\end{defin}
+A field alone is not sufficient to define the real numbers, as real numbers possess an additional structure that allows for ordering of elements. This motivates the following definition.
+\begin{defin}[Totally ordered set]
+    A totally ordered set is a pair $(S,\geq)$ where $S$ is a set and $\geq$ is a relation on $S$, called an order relation. The relation $\geq$ must satisfy the following properties for all $x,y,z\in S$,
+    \begin{enumerate}
+        \item $x\geq x$\tab (reflexivity)
+        \item If $x\geq y$ and $y\geq x$, then $x=y$\tab (Anti-symmetry)
+        \item If $x\geq y$ and $y\geq z$, then $x\geq z$\tab (Transitivity)
+        \item $x\geq y$ or $y \geq x$ \tab (Totality)
+    \end{enumerate}
+\end{defin}
+To formally define the real numbers, we introduce two fundamental concepts, they are the upper bound and the least upper bound (supremum) of a set.
+\begin{defin}[Upper bound]
+    A scalar $u$ is called an upper bound of a set $S\subseteq \mathbb{F}$ if for all $x\in S$, 
+    \begin{align}
+        x\leq u.
+    \end{align}
+    We say $S \subseteq \mathbb{F}$ is bounded above if $S$ has upper bound.
+\end{defin} 
+\begin{defin}[Lower bound]
+    A scalar $u$ is called an lower bound of a set $S\subseteq \mathbb{F}$ if for all $x\in S$, 
+    \begin{align}
+        x\geq u.
+    \end{align}
+    We say $S \subseteq \mathbb{F}$ is bounded below if $S$ has lower bound.
+\end{defin} 
+\begin{defin}[Least Upper Bound / Supremum]
+    Let $S$ be a subset of $\mathbb{F}$, i.e., $S\subseteq \mathbb{F}$. The least upper bound (or supremum) of $S$, denoted $\sup S$, is a scalar $\sup S \in F$ that satisfies the following conditions.
+    \begin{enumerate}
+        \item $\sup S$ is an upper bound of $S$
+        \item If $u$ is any other upper bound of $S$, then
+        \begin{align}
+            \sup S \leq u
+        \end{align}
+    \end{enumerate}
+\end{defin}
+\begin{defin}[Greatest lower Bound / Infimum]
+    Let $S$ be a subset of $\mathbb{F}$, i.e., $S\subseteq \mathbb{F}$. The greatest lower bound (or infimum) of $S$, denoted by $\inf S$, is defined as
+    \begin{align}
+        \inf S = -\sup (-S),
+    \end{align}
+    where $-S = \{-s\mid s\in S\}$.
+\end{defin}
+Following the definition of boundedness, it is convenient to define bounded sequence, supremum and infimum of the sequence. 
+\begin{defin}[Bounded sequence]
+    A sequence $(a_n)_{n\in \mathbb{N}}$ in $\mathbb{R}$ is said to be bounded if there exists a real number $M$ such that $|a_n| \leq M$ for all $n \in \mathbb{N}$.
+\end{defin}
+
+\begin{defin}[Supremum and infimum of sequence]
+    Let $(a_n)_{n\in \mathbb{N}}$ be a sequence of real numbers. The supremum and infimum of the sequence are defined as
+    \begin{align}
+        \sup (a_n)_{n\in \mathbb{N}} = \sup \{a_n \mid n\in \mathbb{N}\}
+    \end{align}
+    and
+    \begin{align}
+        \inf (a_n)_{n\in \mathbb{N}} = \inf \{a_n \mid n\in \mathbb{N}\}.
+    \end{align}
+    These represent the least upper bound and greatest lower bound of the set of sequence terms, respectively.
+\end{defin}
+
+
+
+Compared to the construction of real numbers via Dedekind cuts or Cauchy sequences, the axiomatic approach is more efficient for mathematical physicists to learn. Instead of explicitly constructing $\mathbb{R}$, we define it axiomatically as a complete ordered field, as given in the following definition.
+\begin{defin}
+    The set of real numbers $\mathbb{R}$ satisfies the following properties.
+    \begin{enumerate}
+        \item $(\mathbb{R}, +, \times)$ is a field.
+        \item $(\mathbb{R}, \geq)$ is totally ordered set.
+        \item For all $x,y,z \in \mathbb{R}$, if $x\geq y$, then $x+z \geq y+z$.
+        \item For all $x,y \in \mathbb{R}$, if $x\geq 0$ and $y\geq 0$, then $xy \geq 0$.
+        \item (Axiom of Completeness) If $S\subseteq \mathbb{R}$ is non-empty and bounded above, then there exists $u\in \mathbb{R}$ such that
+        \begin{align}
+            u = \sup S.
+        \end{align}
+    \end{enumerate}
+\end{defin}
+\section{Properties of real number}
+The axiom only ensure the existence of least upper bound. But the uniqueness is not confirmed. We will confirm in next proposition.
+\begin{prop}[Uniqueness of least upper bound]
+    If a set $S\subseteq \mathbb{F}$ has a least upper bound $\sup S$, then it is unique.
+\end{prop}
+\begin{proof}
+    Suppose $S$ has two least upper bounds, say $u_1$ and $u_2$, such that both satisfy the conditions of the supremum. That is, $u_1$ and $u_2$ are both upper bounds of $S$, meaning for all $x\in S$,
+    \begin{align}
+        x\leq u_1 \quad \text{and}\quad  x\leq u_2.
+    \end{align}
+    Since $u_1$ is a supremum, it is the least upper bound. Thus, since $u_2$ is also an upper bound, we must have
+    \begin{align}
+        u_1 \leq u_2
+    \end{align}
+    Similar argument can conclude
+    \begin{align}
+        u_2 \leq u_1
+    \end{align}
+    Thus, we have 
+    \begin{align}
+        u_1 = u_2
+    \end{align}
+    Thus, the least upper bound (supremum) is unique.
+\end{proof}
+To complete our axiomatization of the real numbers, we must establish the Archimedean property. Before proving it, we first state an important proposition.
+\begin{prop}[Natural number is not bounded]
+\label{Natural_not_bounded}
+    The set of natural numbers $\mathbb{N}$ is not bounded above in $\mathbb{R}$.
+\end{prop}
+\begin{proof}
+    Assume, for the sake of contradiction, that $\mathbb{N}$ is bounded above. By the least upper bound property of $\mathbb{R}$, there exists a unique least upper bound (supremum) $a\in \mathbb{R}$ such that for all $n\in \mathbb{N}$,
+    \begin{align}
+        n\leq a.
+    \end{align}
+    Since $a$ is the least upper bound, $a-1$ cannot be an upper bound of $\mathbb{N}$. This means there exists some $k\in \mathbb{N}$ such that
+    \begin{align}
+        a-1<k,
+    \end{align}
+    which rearranges to
+    \begin{align}
+        a<k+1.
+    \end{align}
+    This contradicts the assumption that $a$ is the least upper bound of $\mathbb{N}$, as we have found a larger natural number exceeding $a$. Thus, our assumption must be false, and we conclude that $\mathbb{N}$ is not bounded above.
+\end{proof}
+
+\begin{thm}[Archimedean property]
+    Let $x,\epsilon \in \mathbb{R}$ with $\epsilon >0$. Then there exists a positive integer $M \in \mathbb{Z}^+$ such that
+    \begin{align}
+        M\epsilon>x.
+    \end{align}
+\end{thm}
+\begin{proof}
+    We seek a positive integer $M$ such that
+    \begin{align}
+        M>\frac{x}{\epsilon}.
+    \end{align}
+    Assume, for the sake of contradiction, that no such $M$ exists. This means that for all $M\in \mathbb{Z}^+$, we have
+    \begin{align}
+        M\leq \frac{x}{\epsilon}.
+    \end{align}
+    Thus, $x/\epsilon$ serves as an upper bound for $\mathbb{N}$. However, this contradicts the unboundedness of $\mathbb{N}$ in $\mathbb{R}$ (Proposition \ref{Natural_not_bounded}). Therefore, our assumption must be false, and we conclude that there exists some $M \in \mathbb{Z}^+$ such that
+    \begin{align}
+        M\epsilon >x.
+    \end{align}
+\end{proof}
+We have derived the Archimedean principle from the Axiom of Completeness. This principle is fundamental to numerous theorems and propositions concerning convergence, as discussed in a later chapter.
+    

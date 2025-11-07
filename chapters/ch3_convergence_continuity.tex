@@ -1,0 +1,203 @@
+\chapter{Convergence and continuity}
+\section{Convergence and redefining closed set}
+When we think about convergence, we intuitively imagine a sequence of numbers getting closer and closer to a specific value. This intuition motivates the formal definition of convergence.
+\begin{defin}[Convergence]
+\label{convergence}
+    Let $(x_n)_{n\in \mathbb{N}}$ be a sequence in a metric space $X$, where each term $x_n\in X$. We say that the sequence $(x_n)_{n\in \mathbb{N}}$ converges to a limit $x\in X$, denoted as
+    \begin{align}
+        x_n \to x \text{ as } n \to \infty
+    \end{align}
+    or
+    \begin{align}
+        \lim_{n \to \infty} x_n = x,
+    \end{align}
+    if for every $\epsilon>0$, there exists an integer $N\in \mathbb{N}$ such that for all $n \geq N$,
+    \begin{align}
+        x_n \in B_\epsilon (x).
+    \end{align}
+    Equivalently, we can say that the sequence $(x_n)_{n\in \mathbb{N}}$ converges to a limit $x\in X$ if for every $\epsilon>0$, there exists an integer $N\in \mathbb{N}$ such that for all $n \geq N$,
+    \begin{align}
+        d(x_n - x) < \epsilon.
+    \end{align}
+    A sequence is said to diverge if it does not converge to any limit in $X$.
+\end{defin}
+Once we have defined convergence, we need to establish that a sequence can only converge to at most one limit. In other words, the limit of a sequence, if it exists, must be unique. This is stated in the following proposition.
+\begin{prop}[Uniqueness of Limits]
+\label{unique_limit}
+    Let $(x_n)_{n\in \mathbb{N}}$ be a convergence sequence in a metric space $X$. Then there exists a unique $x\in X$ such that
+    \begin{align}
+        \lim_{n \to \infty} x_n = x.
+    \end{align}
+\end{prop}
+\begin{proof}
+    Suppose, for the sake of contradiction, that $x_n$ converges to two distinct limits $x,y\in X$, where $x\neq y$. By Proposition \ref{Distinct_ball}, there exists $\epsilon>0$ such that the open balls $B_\epsilon(x)$ and $B_\epsilon(y)$ are disjoint, i.e.,
+    \begin{align}
+        B_r(x) \cap B_r(y) = \emptyset.
+    \end{align}
+    By definition of convergence, since $x_n\xrightarrow{}x$, it must be for all $\epsilon >0$, there exists $N_1\in \mathbb{N}$ such that for all $n \geq N_1$,
+    \begin{align}
+        x_n \in B_\epsilon(x).
+    \end{align}
+    Similarly, since $x_n\xrightarrow{}y$, for all $\epsilon >0$, there exists $N_2\in N$ such that for all $n \geq N_2$,
+    \begin{align}
+        x_n \in B_\epsilon(y).
+    \end{align}
+    Define $N = \text{max}(N_1,N_2)$. For all $n \geq N$, we must have
+    \begin{align}
+        x_n \in B_\epsilon(x) \quad \text{and} \quad x_n \in B_\epsilon(y).
+    \end{align}
+    This contradicts the fact that $B_\epsilon(x)\cap B_\epsilon(y)=\emptyset$, proving that such distinct limits cannot exist. Therefore, the limit of a sequence, if it exists, is unique.
+\end{proof}
+Now that we have confirmed the uniqueness of limits, we establish another fundamental property of convergent sequences. Specifically, we show that any sequence converging in a set necessarily converges to a point in the closure of the set, and conversely, any point in the closure of the set can be approached by a sequence from within the set. This is formalized in the following proposition.
+\begin{prop}[Closure via sequences]
+\label{closure_sequence}
+    Let $A\subseteq X$. Then a point $x\in X$ belongs to the closure of $A$, i.e., $x\in \bar{A}$, if and only if there exists a sequence $(x_n)_{n\in \mathbb{N}}$ with $x_n\in A$ such that
+    \begin{align}
+        \lim_{n \to \infty} x_n = x.
+    \end{align}
+\end{prop}
+\begin{proof}
+    $(\Leftarrow)$ Suppose that there exists a sequence $(x_n)_{n\in \mathbb{N}}$ in $A$ such that
+    \begin{align}
+        \lim_{n \to \infty} x_n = x.
+    \end{align}
+    By Definition \ref{convergence}, for every $\epsilon >0$, there exists $N\in \mathbb{N}$ such that for all $n\geq N$,
+    \begin{align}
+        x_n \in B_\epsilon(x).
+    \end{align}
+    Since each $x_n$ belongs to $A$, we have
+    \begin{align}
+        x_n \in A \cap B_\epsilon(x)
+    \end{align}
+    for all $\epsilon >0$. This implies that for all $\epsilon >0$, there always exist $x_n \in A$ such that $x_n \in B_\epsilon(x)$. Therefore, $x$ cannot be exterior point of $A$ by definition of exterior point, meaning it must belong to the closure $\bar{A}$ by definition of closure.
+    
+    $(\Rightarrow)$ Suppose $x\in \bar{A}$, meaning that every open ball around $x$ contains at least one point from $A$. To construct the desired sequence, consider the sequence of open balls (Figure \ref{Sequence_ball})
+    \begin{align}
+        B_{1/n}(x), \quad n \in \mathbb{N}.
+    \end{align}
+    Since $x\in \bar{A}$, for each $n$, there exists a point $x_n\in A\cap B_{1/n}(x)$. That is, we can choose a sequence $(x_n)_{n\in \mathbb{N}}$ such that
+    \begin{align}
+        d(x_n, x) < \frac{1}{n}, \quad \text{with } x_n \in A.
+    \end{align}
+    By construction, 
+    \begin{align}
+        \lim_{n \to \infty} x_n = x.
+    \end{align}
+    which proves the existence of the required sequence.
+    Thus, we have shown that $x\in \bar{A}$ if and only if there exists a sequence in $A$ converging to $x$, completing the proof.
+\end{proof}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{figures/Sequence_ball.png}
+    \caption{Converging sequence of sequential balls}
+    \label{Sequence_ball}
+\end{figure}
+A direct consequence of Proposition \ref{closure_sequence} provides an alternative definition of closed sets, as stated in the following corollary.
+\begin{coro}[Closed equivalent]
+    A subset $A\subseteq X$ is closed in $X$ if and only if for every sequence $(x_n)_{n\in \mathbb{N}}$ in $A$ that converges to some $x \in X$, we have $x\in A$.
+\end{coro}
+\begin{proof}
+    This follows directly from Proposition \ref{closure_sequence}.
+\end{proof}
+
+\section{Continuity of function}
+It is only meaningful to discuss continuity in the context of functions between spaces. The "continuity" of a space itself is described by concepts such as connectedness and separability. The following definition introduces continuity via sequences, commonly known as continuity by convergence.
+\begin{defin}[Continuous by convergence]
+\label{Continuous}
+    Let $X$ and $Y$ be metric spaces, and let $f:X \xrightarrow{}Y$ be a function. We say that $f$ is continuous if, for every sequence $(x_n)_{n\in\mathbb{N}}$ in $X$ that converges to some $x\in X$, we have
+    \begin{align}
+        \lim_{n \to \infty} x_n = x \Longrightarrow \lim_{n \to \infty} f(x_n) = f(x).
+    \end{align}
+\end{defin}
+Continuity can also be defined using open balls and open sets, as established in the following theorem.
+\begin{thm}
+\label{continuous_equi}
+    Let $f:X \xrightarrow{}Y$ be a function between metric spaces. The function $f$ is continuous if and only if it satisfies either of the following conditions.
+    \begin{enumerate}
+        \item For all $x\in X$ and $\epsilon>0$, there exists $\delta>0$ such that
+        \begin{align}
+            f(B_\delta^X(x))\subseteq B_\epsilon^Y(f(x)).
+        \end{align}
+        \item For every open set $V$ in $Y$, the preimage $f^{-1}(V)$ is open in $X$.
+    \end{enumerate}
+\end{thm}
+\begin{proof}
+    $(0 \Rightarrow1)$ Suppose $f$ is continuous by Definition \ref{Continuous}, but assume that the open ball definition is false. That is, there exist $x\in X$ and $\epsilon>0$ such that, for every $\delta>0$, we can find some $x'$ satisfying
+    \begin{align}
+        x'\in B_\delta^X(x) \quad\text{but}\quad f(x')\notin B_\epsilon^Y(f(x)).
+    \end{align}
+    Now, we construct a sequence $(x_n)_{n\in\mathbb{N}}$ as follows.
+    Let $x_n$ be chosen so that $x_n\in B_{1/n}^X(x)$ and $f(x_n)\notin B_\epsilon^Y(f(x))$ for all $n$. Since $x_n\in B_{1/n}^X(x)$, it follows that $d_X(x_n,x)< 1/n$, which implies $x_n\xrightarrow{} x$.
+    However, by construction, $d_Y(f(x_n),f(x))\geq \epsilon$, which prevents $f(x_n)$ from converging to $f(x)$.
+    
+    This contradicts Definition \ref{Continuous}, which requires $x_n \xrightarrow{} x$ to imply $f(x_n)\xrightarrow{} f(x)$. Therefore, our assumption that the open ball condition fails must be false, proving that continuity implies the open ball condition.
+
+    $(1 \Rightarrow2)$ Suppose statement (1) holds. Let $V$ be an open set in $Y$, and consider $f^{-1}(V)$. If $x \in f^{-1}(V)$, then $f(x)\in V$. Since $V$ is open, there exists $\epsilon >0$ such that
+    \begin{align}
+        B_\epsilon^Y(f(x))\subseteq V.
+    \end{align}
+    By assumption, there exists $\delta >0$ such that
+    \begin{align}
+        f(B_\delta^X(x))\subseteq B_\epsilon^Y(f(x))\subseteq V.
+    \end{align}
+    Applying $f^{-1}$ to this relation, we obtain
+    \begin{align}
+        B_\delta^X(x)\subseteq f^{-1}(V),
+    \end{align}
+    which shows that $f^{-1}(V)$ is open in $X$.
+    
+    $(2 \Rightarrow0)$ Suppose $f$ satisfies condition (2), and let $(x_n)_{n\in\mathbb{N}}$ be a sequence in $X$ with $x_n\xrightarrow{} x$. Consider an open ball $B_\epsilon^Y(f(x))$ in $Y$. Since $f^{-1}(B_\epsilon^Y(f(x)))$ is open and contains $x$, there exists $r>0$ such that
+    \begin{align}
+        B_r^X(x)\subseteq f^{-1}(B_\epsilon^Y(f(x))).
+    \end{align}
+    Since $x_n \xrightarrow{} x$, there exists $N$ such that for all $n\geq N$, we have $x_n\in B_r^X(x)$. This implies $f(x_n)\in B_\epsilon^Y(f(x))$, showing that $f(x_n)\xrightarrow{}f(x)$. Thus, $f$ is continuous by Definition \ref{Continuous}. This completes the proof. 
+\end{proof}
+We have now established equivalent definitions of continuity. Next, we will demonstrate that the composition of continuous functions is also continuous. While this property may seem intuitive, it is fundamental and deserves a formal proof.
+\begin{prop}[Continuity of composite function]
+    Suppose $X,Y$ and $Z$ are metric spaces. If $f:X \xrightarrow{} Y$ and $g:Y \xrightarrow{} Z$ are continuous, then the composition $g\circ f:X \xrightarrow{} Z$ is also continuous.
+\end{prop}
+\begin{proof}
+    We use the continuity by convergence definition (Definition \ref{Continuous}).
+    Suppose $(x_n)_{n\in\mathbb{N}}$ is a sequence in $X$ such that
+    \begin{align}
+        x_n \xrightarrow{} x \quad \text{as} \quad n\to \infty.
+    \end{align}
+    Since $f$ is continuous, we get
+    \begin{align}
+        f(x_n)\xrightarrow{} f(x) \quad \text{in} \quad Y.
+    \end{align}
+    Since $g$ is also continuous, applying it to the converging sequence $f(x_n)$, we get
+    \begin{align}
+        g(f(x_n))\xrightarrow{} g(f(x)) \quad \text{in} \quad Z.
+    \end{align}
+    By definition of continuity by convergence, this means that $g\circ f$ is continuous, completing the proof.
+\end{proof}
+We have now established the fundamental properties of continuous functions. While it is not necessary to prove the continuity of every possible function explicitly, one function that deserves a formal proof is the metric function or distance function.
+\begin{prop}
+    Let $(X,d)$ be a metric space. The metric function $d:X\times X\xrightarrow{} \mathbb{R}$ is continuous.
+\end{prop}
+\begin{proof}
+    Suppose $(x_n,y_n) \xrightarrow{} (x,y)$ in $X\times X$, this means
+    \begin{align}
+        x_n\xrightarrow{} x \quad \text{and}\quad y_n\xrightarrow{} y.
+    \end{align}
+    By definition of convergence in a metric space, this means
+    \begin{align}
+        d(x_n,x)\xrightarrow{} 0 \quad \text{and}\quad d(y_n,y)\xrightarrow{} 0.
+    \end{align}
+    Using the triangle inequality, we get
+    \begin{align}
+        |d(x_n,y_n)-d(x,y)|\leq d(x_n,x)+d(y_n,y).
+    \end{align}
+    Since both $d(x_n,x)\xrightarrow{} 0$ and $d(y_n,y)\xrightarrow{} 0$, we conclude that
+    \begin{align}
+        |d(x_n,y_n)-d(x,y)|\xrightarrow{} 0.
+    \end{align}
+    Thus,
+    \begin{align}
+        d(x_n,y_n)\xrightarrow{} d(x,y).
+    \end{align}
+    By definition of continuity by convergence, $d$ is continuous.
+\end{proof}
+

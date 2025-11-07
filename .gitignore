@@ -1,0 +1,49 @@
+# ============================
+# LaTeX build files
+# ============================
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.brf
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# ============================
+# Output files (PDF, DVI, etc.)
+# ============================
+*.dvi
+*.ps
+
+# ============================
+# Editor-specific files
+# ============================
+*~
+*.bak
+*.tmp
+*.swp
+*.swo
+*.DS_Store
+
+# VS Code / LaTeX Workshop
+.vscode/
+*.code-workspace
+
+# TeX auxiliary directories
+texmf/
+build/
+output/

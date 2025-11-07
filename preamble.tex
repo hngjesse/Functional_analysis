@@ -1,0 +1,33 @@
+
+
+% --- Packages ---
+\usepackage[a4paper,left=1.5in,right=1in]{geometry}
+\usepackage{amsmath, amssymb, amsfonts, amsthm}
+\usepackage{enumitem}
+\usepackage{mhchem}
+\usepackage{physics}
+\usepackage{tabto}
+\usepackage{graphicx}
+\usepackage{lscape}
+\usepackage{mwe}
+\usepackage{hyperref}
+\usepackage[noabbrev]{cleveref}
+\usepackage[style=phys,biblabel=brackets]{biblatex}
+\addbibresource{references.bib}
+
+% --- Theorem environments ---
+\newtheorem{thm}{Theorem}[chapter]
+\newtheorem{pos}{Postulate}
+\newtheorem{lem}{Lemma}[chapter]
+\newtheorem{coro}{Corollary}[chapter]
+\newtheorem{defin}{Definition}[chapter]
+\newtheorem{prop}{Proposition}[chapter]
+
+% --- Hyperlink setup ---
+\hypersetup{
+    colorlinks,
+    citecolor=black,
+    filecolor=black,
+    linkcolor=blue,
+    urlcolor=black
+}
